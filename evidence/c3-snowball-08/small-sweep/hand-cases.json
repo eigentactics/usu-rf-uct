@@ -1,0 +1,306 @@
+{
+ "schema": "mesh-cases-hand-witness/1",
+ "lane": "claude/mesh-cases",
+ "date": "2026-12-22",
+ "graded_at": "49a53809 (tools/regress.py --keys --case-edges on a build host, the 13 bodies, in two trees: with the searched mesh pools and with only the tracked oracle/rv32/mesh_cases files)",
+ "note": "per credited arm (site->arm) of every hand case in oracle/rv32/mesh_ret_cases: case_file_index is the case's index in its file; np and p list the indices, in the regrade's --case-edges output, of the screen-unlabelled cases (beyond_domain null) that reach the arm without and with the searched pools; *_outcome is the body's grade in that tree (without the pools 12 of the 13 bodies fail outright on other sites the pools reach)",
+ "arms": {
+  "_mesh_check_window_close_expire": {
+   "0xc2->0x19c": {
+    "case_file_index": 0,
+    "np": [
+     12
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     19
+    ],
+    "p_outcome": "accepted"
+   }
+  },
+  "_mesh_reset_window_open_time": {
+   "0x76->0x82": {
+    "case_file_index": 0,
+    "np": [
+     12
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     17
+    ],
+    "p_outcome": "accepted"
+   }
+  },
+  "candidate_monitor_timer_start": {
+   "0x46->0x4a": {
+    "case_file_index": 0,
+    "np": [
+     56
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     70
+    ],
+    "p_outcome": "accepted"
+   },
+   "0x4c->0x50": {
+    "case_file_index": 0,
+    "np": [
+     56
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     70
+    ],
+    "p_outcome": "accepted"
+   },
+   "0x160->0x16a": {
+    "case_file_index": 1,
+    "np": [
+     57
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     71
+    ],
+    "p_outcome": "accepted"
+   }
+  },
+  "esp_mesh_ap_list_find": {
+   "0x26->0x38": {
+    "case_file_index": 0,
+    "np": [
+     12
+    ],
+    "np_outcome": "accepted",
+    "p": [
+     19
+    ],
+    "p_outcome": "accepted"
+   },
+   "0x26->0x28": {
+    "case_file_index": 1,
+    "np": [
+     13
+    ],
+    "np_outcome": "accepted",
+    "p": [
+     12,
+     20,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32
+    ],
+    "p_outcome": "accepted"
+   },
+   "0x24->0x7c": {
+    "case_file_index": 2,
+    "np": [
+     14
+    ],
+    "np_outcome": "accepted",
+    "p": [
+     12,
+     21,
+     27,
+     30,
+     31,
+     32
+    ],
+    "p_outcome": "accepted"
+   }
+  },
+  "esp_mesh_best_effort_tx": {
+   "0x122->0x158": {
+    "case_file_index": 0,
+    "np": [
+     12
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     33
+    ],
+    "p_outcome": "accepted"
+   }
+  },
+  "esp_mesh_delivery_toDS": {
+   "0x6a->0xc0": {
+    "case_file_index": 0,
+    "np": [
+     34
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     45
+    ],
+    "p_outcome": "accepted"
+   }
+  },
+  "esp_mesh_forward_packet": {
+   "0x8e->0xe4": {
+    "case_file_index": 0,
+    "np": [
+     56
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     81
+    ],
+    "p_outcome": "accepted"
+   }
+  },
+  "esp_mesh_recv_xon": {
+   "0x68->0xbe": {
+    "case_file_index": 0,
+    "np": [
+     12
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     23
+    ],
+    "p_outcome": "accepted"
+   }
+  },
+  "esp_mesh_send_mgmt": {
+   "0x90->0x98": {
+    "case_file_index": 0,
+    "np": [
+     60
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     70
+    ],
+    "p_outcome": "accepted"
+   }
+  },
+  "esp_mesh_send_xon": {
+   "0x90->0xe6": {
+    "case_file_index": 0,
+    "np": [
+     60,
+     61
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     82,
+     83
+    ],
+    "p_outcome": "accepted"
+   },
+   "0xf0->0xf4": {
+    "case_file_index": 0,
+    "np": [
+     60,
+     61
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     82,
+     83
+    ],
+    "p_outcome": "accepted"
+   },
+   "0x17a->0x286": {
+    "case_file_index": 0,
+    "np": [
+     60
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     82
+    ],
+    "p_outcome": "accepted"
+   },
+   "0x17a->0x17e": {
+    "case_file_index": 1,
+    "np": [
+     61
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     83
+    ],
+    "p_outcome": "accepted"
+   }
+  },
+  "mesh_process_mgmt_routing_table": {
+   "0x88->0xd4": {
+    "case_file_index": 0,
+    "np": [
+     12
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     27
+    ],
+    "p_outcome": "accepted"
+   },
+   "0x264->0x268": {
+    "case_file_index": 0,
+    "np": [
+     12
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     27
+    ],
+    "p_outcome": "accepted"
+   }
+  },
+  "mesh_set_self_organized": {
+   "0xf8->0xfc": {
+    "case_file_index": 0,
+    "np": [
+     12,
+     13
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     16,
+     17
+    ],
+    "p_outcome": "accepted"
+   }
+  },
+  "mesh_update_route_table": {
+   "0xa2->0x352": {
+    "case_file_index": 0,
+    "np": [
+     34
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     52
+    ],
+    "p_outcome": "accepted"
+   },
+   "0x1ea->0x1ee": {
+    "case_file_index": 1,
+    "np": [
+     35
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     53
+    ],
+    "p_outcome": "accepted"
+   },
+   "0x1ea->0x26e": {
+    "case_file_index": 2,
+    "np": [
+     36
+    ],
+    "np_outcome": "infrastructure_failure",
+    "p": [
+     54
+    ],
+    "p_outcome": "accepted"
+   }
+  }
+ }
+}

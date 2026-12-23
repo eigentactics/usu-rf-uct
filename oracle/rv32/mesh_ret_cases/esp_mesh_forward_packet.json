@@ -1,0 +1,38 @@
+{
+ "function": "esp_mesh_forward_packet",
+ "family": "mesh-ret",
+ "generator": "hand (mesh-cases, 2026-12-22)",
+ "cases": [
+  {
+   "base": 3,
+   "args": [
+    4204544,
+    4204928,
+    3,
+    0
+   ],
+   "diff": [
+    [
+     5760,
+     "01"
+    ],
+    [
+     10240,
+     "002c4000"
+    ],
+    [
+     15328,
+     "00000000"
+    ]
+   ],
+   "credited": "0x8e->0xe4",
+   "domain": "a packet with a non-NULL data pointer (esp_mesh_send, esp_mesh_send_mgmt and mesh_rx_task_main pass non-constant registers; all pass a built or received packet); g_is_mesh_started 1 (esp_mesh_start); g_log_level 3 with the adapter installed (esp_wifi_init); g_mesh_topology 0 (tree, esp_mesh_init's store); header bytes are received or caller-built data; esp_mesh_match_self returns 0 (the destination address in the received header is not this node: BOOL peer-controlled)",
+   "generator": "hand (mesh-cases, 2026-12-22)",
+   "ret_by_cb": {
+    "esp_mesh_match_self": [
+     0
+    ]
+   }
+  }
+ ]
+}

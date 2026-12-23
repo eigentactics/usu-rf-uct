@@ -1,0 +1,41 @@
+{
+ "function": "mesh_set_self_organized",
+ "family": "mesh-ret",
+ "generator": "hand (mesh-cases, 2026-12-22)",
+ "cases": [
+  {
+   "base": 3,
+   "args": [
+    0,
+    0,
+    2
+   ],
+   "diff": [
+    [
+     5772,
+     "00"
+    ]
+   ],
+   "credited": "0xf8->0xfc",
+   "domain": "a2 = 2 as esp_mesh_set_self_organized and mesh_nwk_io_process pass it, a0 = 0 (disable self-organized), a1 = 0 (select_parent false, a bool); station not connected (g_is_wifi_connected 0, zero-initialised / cleared on disconnect); g_log_level 3 and the OS adapter installed (after esp_wifi_init)",
+   "generator": "hand (mesh-cases, 2026-12-22)"
+  },
+  {
+   "base": 3,
+   "args": [
+    0,
+    1,
+    2
+   ],
+   "diff": [
+    [
+     5772,
+     "01"
+    ]
+   ],
+   "credited": "0xf8->0xfc",
+   "domain": "as the previous case with a1 = 1 (select_parent true) and the station connected (g_is_wifi_connected 1, stored by the connect event handler)",
+   "generator": "hand (mesh-cases, 2026-12-22)"
+  }
+ ]
+}

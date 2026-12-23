@@ -12,7 +12,7 @@
  "lane": "claude/small-sweep",
  "date": "2026-12-22",
  "scope": "every unapproved one-way site of the 195 graded libmesh.a partial entries (165 have one); strength_hold bodies (other lanes, and this lane's pool holds) as counts; libespnow.a's 3 partial entries all carry a strength_hold; libwapi.a and libcore.a have none",
- "graded_at": "eca53889 (tools/regress.py --keys --case-edges on a build host; 195/195 accepted; the edges equal those at f3b588a7 except the two review-94 F2 bodies)",
+ "graded_at": "eca53889 (tools/regress.py --keys --case-edges on a build host; 195/195 accepted; the edges equal those at f3b588a7 except the two review-94 F2 bodies); the 13 bodies with hand cases (CLOSED, hand_cases) regraded at 49a53809 with the searched pools (13/13 accepted)",
  "promoted_by_ledger_sync": [
   "esp_mesh_send_root_switch",
   "ieee80211_init_mesh_assoc_ie",
@@ -52,9 +52,20 @@
    "print_roots_ie"
   ]
  },
+ "hand_cases": {
+  "note": "in-domain hand cases with a coherent per-body state (oracle/rv32/mesh_ret_cases/<body>.json, generic base, no searched pool) for the 19 case-debt sites of the small-sweep census (13 bodies). closed: sites now two-way in domain (closed_by_hand_cases per body); witnessed: one-way sites whose in-domain arm now has a witness, the other arm excluded by the classes above (PROOF-mesh-cases.md, approved by review 97). Ledger: branch coverage raised only where the body grades the same without the searched pools (esp_mesh_ap_list_find 4/11 -> 5/11); the others depend on the pools (README).",
+  "closed": 10,
+  "witnessed": 9
+ },
+ "pool_notes": {
+  "_mesh_check_window_close_expire": "0x70 and 0x7c are two-way with the searched pools only through their 0x166 arm, which needs _esp_timer_get_time to read earlier than the stored (earlier) reading; the clock is monotonic, so those pool cases are out of domain and the arms do not count (coordinator ruling 2026-12-22, mesh-cases); the body stays under the pool hold (strength_hold)"
+ },
+ "clock_notes": {
+  "esp_mesh_ie_monitor": "oracle/rv32/mesh_ret_cases/esp_mesh_ie_monitor.json (tools/mesh_ret_search.py, not a hand case) scripts _esp_timer_get_time as 2^32 + 4096 us, then 4096 us: the clock runs backwards after the first read, so by the 2026-12-22 clock ruling nothing it reaches after its second read counts (review 97). Its credited arm 0xbc->0xc2 is decided on the first read and stands. Check (mesh-cases regrade at the review-97 commit, with the pools): the case reaches only 0x34->0x98, 0xb8->0xbc and 0xbc->0xc2 and records no branch outcome after that; without the case the body fails (0xbc one-way), with it 3/6 as in the ledger, so no counted arm rests on the backwards read"
+ },
  "strength_hold_counts": {
   "libespnow.a": 3,
-  "libmesh.a": 227
+  "libmesh.a": 228
  },
  "bodies_by_readme_column": {
   "in-domain caller": 159,
@@ -62,38 +73,41 @@
  },
  "classes": {
   "approved (review 94)": "one of this lane's proof sites, approved by infeasible-review-94 (REVIEW-94.md) and now in tools/infeasible_sites.json; the note names the proof class",
+  "approved (review 97)": "a mesh-cases addendum site (PROOF-mesh-cases.md), approved by infeasible-review-97 (REVIEW-97.md) and now in tools/infeasible_sites.json; the note names the proof class",
   "guarded-args (review 78)": "entry NULL test of an argument every call site passes non-NULL under guardnn with [P-abort-PMP] (reviews 70/78); PROOF-guarded-args.md, for independent review",
   "constant-args (review 84 class F)": "the tested register holds an argument every call site passes as a constant that fixes the outcome; PROOF-constant-args.md, for independent review",
   "log-slot class B (review 02 rule)": "NULL test of the OS adapter's _log_write slot loaded from g_osi_funcs_p; the approved class-B argument; PROOF-log-slot-B.md, for independent review",
   "constant-args (path lemma)": "the site is reached only under caller constants that all select the arm in-domain cases reach (pathconst.out); PROOF-constant-args.md, for independent review",
   "case debt": "the missing arm looks reachable in domain: a default-build call site passes a constant under which pathconst.py's walk reaches it (an over-approximation: a candidate path, not a witness); an in-domain case with that value would close it",
+  "guarded-args (mesh-cases addendum)": "entry NULL test of an argument every call site passes non-NULL; the non-NULL arm's in-domain witness is a hand case (mesh-cases); PROOF-mesh-cases.md, for independent review",
+  "constant-args (path lemma, mesh-cases addendum)": "every call site passes a constant under which pathconst.py reaches only the arm a hand case witnesses in domain; PROOF-mesh-cases.md, for independent review",
   "domain-excluded (ruling)": "the body's terminal disposition puts it outside the default domain",
   "analysis debt": "no route with an approved rule or a short lemma in this pass; the note says what is missing"
  },
  "counts": {
-  "analysis debt": 1113,
+  "analysis debt": 1102,
   "approved (review 94)": 33,
-  "case debt": 19,
+  "approved (review 97)": 9,
   "domain-excluded (ruling)": 7
  },
  "bodies_with_class": {
   "analysis debt": 157,
   "approved (review 94)": 18,
-  "case debt": 13,
+  "approved (review 97)": 7,
   "domain-excluded (ruling)": 3
  },
- "total": 1172,
+ "total": 1151,
  "label_family_counts": {
-  "callee result outside its set": 232,
-  "global g_is_mesh_started": 195,
-  "global g_log_level": 129,
-  "arguments no real call site passes": 60,
+  "callee result outside its set": 219,
+  "global g_is_mesh_started": 175,
+  "global g_log_level": 120,
+  "arguments no real call site passes": 53,
   "image-load screen": 25,
-  "global g_mesh_topology": 19,
   "global g_is_standalone_sta": 18,
+  "global g_mesh_topology": 18,
   "global g_is_mesh_inited": 16,
-  "global g_mesh_ext_cfg": 10,
   "global s_is_parent_set": 7,
+  "global g_mesh_ext_cfg": 5,
   "global g_is_wifi_connecting": 4,
   "global g_is_wifi_disconnecting": 3,
   "global g_osi_funcs_p": 2
@@ -103,8 +117,7 @@
    "readme_column": "in-domain caller",
    "branch_coverage": "8/10",
    "classes": [
-    "approved (review 94)",
-    "case debt"
+    "approved (review 94)"
    ],
    "sites": {
     "0x2": {
@@ -120,14 +133,15 @@
      "label_families": [
       "arguments no real call site passes"
      ]
-    },
+    }
+   },
+   "regraded_branch_coverage": "9/10",
+   "closed_by_hand_cases": {
     "0xc2": {
-     "regress_class": "u",
-     "outcomes_reached": [
-      "0xc6"
+     "arms": [
+      "0x19c"
      ],
-     "class": "case debt",
-     "note": "pathconst.out: a caller constant under which the walk reaches the missing arm"
+     "cases": "oracle/rv32/mesh_ret_cases/_mesh_check_window_close_expire.json"
     }
    }
   },
@@ -217,24 +231,9 @@
    "readme_column": "in-domain caller",
    "branch_coverage": "3/5",
    "classes": [
-    "analysis debt",
-    "case debt"
+    "analysis debt"
    ],
    "sites": {
-    "0x76": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0x78"
-     ],
-     "class": "case debt",
-     "note": "pathconst.out: a caller constant under which the walk reaches the missing arm",
-     "beyond_domain_outcomes": [
-      "0x82"
-     ],
-     "label_families": [
-      "arguments no real call site passes"
-     ]
-    },
     "0x80": {
      "regress_class": "b",
      "outcomes_reached": [
@@ -248,6 +247,15 @@
      "label_families": [
       "arguments no real call site passes"
      ]
+    }
+   },
+   "regraded_branch_coverage": "4/5",
+   "closed_by_hand_cases": {
+    "0x76": {
+     "arms": [
+      "0x82"
+     ],
+     "cases": "oracle/rv32/mesh_ret_cases/_mesh_reset_window_open_time.json"
     }
    }
   },
@@ -684,52 +692,9 @@
    "readme_column": "in-domain caller",
    "branch_coverage": "11/18",
    "classes": [
-    "analysis debt",
-    "case debt"
+    "analysis debt"
    ],
    "sites": {
-    "0x46": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0x16a"
-     ],
-     "class": "case debt",
-     "note": "pathconst.out: a caller constant under which the walk reaches the missing arm",
-     "beyond_domain_outcomes": [
-      "0x4a"
-     ],
-     "label_families": [
-      "arguments no real call site passes"
-     ]
-    },
-    "0x4c": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0x18a"
-     ],
-     "class": "case debt",
-     "note": "pathconst.out: a caller constant under which the walk reaches the missing arm",
-     "beyond_domain_outcomes": [
-      "0x50"
-     ],
-     "label_families": [
-      "arguments no real call site passes"
-     ]
-    },
-    "0x160": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0x164"
-     ],
-     "class": "case debt",
-     "note": "pathconst.out: a caller constant under which the walk reaches the missing arm",
-     "beyond_domain_outcomes": [
-      "0x16a"
-     ],
-     "label_families": [
-      "global g_log_level"
-     ]
-    },
     "0x19a": {
      "regress_class": "b",
      "outcomes_reached": [
@@ -743,6 +708,27 @@
      "label_families": [
       "global g_log_level"
      ]
+    }
+   },
+   "regraded_branch_coverage": "14/18",
+   "closed_by_hand_cases": {
+    "0x46": {
+     "arms": [
+      "0x4a"
+     ],
+     "cases": "oracle/rv32/mesh_ret_cases/candidate_monitor_timer_start.json"
+    },
+    "0x4c": {
+     "arms": [
+      "0x50"
+     ],
+     "cases": "oracle/rv32/mesh_ret_cases/candidate_monitor_timer_start.json"
+    },
+    "0x160": {
+     "arms": [
+      "0x16a"
+     ],
+     "cases": "oracle/rv32/mesh_ret_cases/candidate_monitor_timer_start.json"
     }
    }
   },
@@ -847,34 +833,20 @@
   },
   "esp_mesh_ap_list_find": {
    "readme_column": "in-domain caller",
-   "branch_coverage": "4/11",
+   "branch_coverage": "5/11",
    "classes": [
-    "analysis debt",
-    "case debt"
+    "analysis debt"
    ],
    "sites": {
-    "0x26": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0x28"
-     ],
-     "class": "case debt",
-     "note": "pathconst.out: a caller constant under which the walk reaches the missing arm",
-     "beyond_domain_outcomes": [
-      "0x38"
-     ],
-     "label_families": [
-      "arguments no real call site passes"
-     ]
-    },
     "0x42": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x4c"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x46",
-      "0x4c"
+      "0x46"
      ],
      "label_families": [
       "arguments no real call site passes"
@@ -882,12 +854,13 @@
     },
     "0x4c": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x50"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x46",
-      "0x50"
+      "0x46"
      ],
      "label_families": [
       "arguments no real call site passes"
@@ -895,11 +868,12 @@
     },
     "0x52": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x54"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x54",
       "0x66"
      ],
      "label_families": [
@@ -908,11 +882,12 @@
     },
     "0x58": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x5a"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x5a",
       "0x66"
      ],
      "label_families": [
@@ -921,12 +896,13 @@
     },
     "0x68": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x6a"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x28",
-      "0x6a"
+      "0x28"
      ],
      "label_families": [
       "arguments no real call site passes"
@@ -934,16 +910,27 @@
     },
     "0x6e": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x70"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x28",
-      "0x70"
+      "0x28"
      ],
      "label_families": [
       "arguments no real call site passes"
      ]
+    }
+   },
+   "regraded_branch_coverage": "5/11",
+   "closed_by_hand_cases": {
+    "0x26": {
+     "arms": [
+      "0x28",
+      "0x38"
+     ],
+     "cases": "oracle/rv32/mesh_ret_cases/esp_mesh_ap_list_find.json"
     }
    }
   },
@@ -1118,7 +1105,7 @@
    "classes": [
     "analysis debt",
     "approved (review 94)",
-    "case debt"
+    "approved (review 97)"
    ],
    "sites": {
     "0x42": {
@@ -1182,20 +1169,6 @@
       "global g_is_mesh_started"
      ]
     },
-    "0xe8": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0xec"
-     ],
-     "class": "analysis debt",
-     "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
-     "beyond_domain_outcomes": [
-      "0x120"
-     ],
-     "label_families": [
-      "global g_is_mesh_started"
-     ]
-    },
     "0x108": {
      "regress_class": "b",
      "outcomes_reached": [
@@ -1220,12 +1193,13 @@
     },
     "0x122": {
      "regress_class": "b",
-     "outcomes_reached": [],
-     "class": "case debt",
-     "note": "the NULL arm is excluded as in the guarded-args rows (guard-rows.txt), but no in-domain case reaches the site: the non-NULL arm needs an in-domain witness",
-     "beyond_domain_outcomes": [
-      "0x124",
+     "outcomes_reached": [
       "0x158"
+     ],
+     "class": "approved (review 97)",
+     "note": "guarded-args (mesh-cases addendum): every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
+     "beyond_domain_outcomes": [
+      "0x124"
      ],
      "label_families": [
       "global g_is_mesh_started"
@@ -1258,25 +1232,26 @@
     },
     "0x162": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x164"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x164",
       "0x6c"
      ],
      "label_families": [
-      "global g_is_mesh_started",
       "image-load screen"
      ]
     },
     "0x17a": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x17e"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x17e",
       "0x1fe"
      ],
      "label_families": [
@@ -1285,12 +1260,13 @@
     },
     "0x1f6": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x202"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x1f8",
-      "0x202"
+      "0x1f8"
      ],
      "label_families": [
       "global g_is_mesh_started"
@@ -1298,12 +1274,13 @@
     },
     "0x214": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x21a"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x218",
-      "0x21a"
+      "0x218"
      ],
      "label_families": [
       "global g_is_mesh_started"
@@ -1311,12 +1288,13 @@
     },
     "0x232": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x2f6"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x236",
-      "0x2f6"
+      "0x236"
      ],
      "label_families": [
       "global g_is_mesh_started"
@@ -1514,7 +1492,8 @@
       "global g_is_mesh_started"
      ]
     }
-   }
+   },
+   "regraded_branch_coverage": "2/37"
   },
   "esp_mesh_decrypt_vnd_ie": {
    "readme_column": "in-domain caller",
@@ -1555,73 +1534,60 @@
    "branch_coverage": "0/24",
    "classes": [
     "analysis debt",
-    "case debt"
+    "approved (review 97)"
    ],
    "sites": {
-    "0x14": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0x16"
-     ],
-     "class": "analysis debt",
-     "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
-     "beyond_domain_outcomes": [
-      "0x6a"
-     ],
-     "label_families": [
-      "global g_log_level"
-     ]
-    },
     "0x6a": {
      "regress_class": "b",
-     "outcomes_reached": [],
-     "class": "case debt",
-     "note": "the NULL arm is excluded as in the guarded-args rows (guard-rows.txt), but no in-domain case reaches the site: the non-NULL arm needs an in-domain witness",
-     "beyond_domain_outcomes": [
-      "0x6c",
+     "outcomes_reached": [
       "0xc0"
      ],
+     "class": "approved (review 97)",
+     "note": "guarded-args (mesh-cases addendum): every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
+     "beyond_domain_outcomes": [
+      "0x6c"
+     ],
      "label_families": [
-      "global g_is_mesh_started",
-      "global g_log_level"
+      "global g_is_mesh_started"
      ]
     },
     "0xc2": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0xf8"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0xc4",
-      "0xf8"
+      "0xc4"
      ],
      "label_families": [
-      "global g_is_mesh_started",
       "global g_log_level"
      ]
     },
     "0xfc": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0xfe"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x13e",
-      "0xfe"
+      "0x13e"
      ],
      "label_families": [
-      "callee result outside its set",
       "global g_is_mesh_started"
      ]
     },
     "0x10c": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x13e"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x110",
-      "0x13e"
+      "0x110"
      ],
      "label_families": [
       "callee result outside its set"
@@ -1653,42 +1619,34 @@
      ]
     },
     "0x142": {
-     "regress_class": "n",
-     "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "no in-domain case executes the site: the block is reached only under conditions no case sets in domain",
-     "beyond_domain_outcomes": [
+     "regress_class": "u",
+     "outcomes_reached": [
       "0x144"
      ],
-     "label_families": [
-      "global g_is_mesh_started"
-     ]
+     "class": "analysis debt",
+     "note": "executed one way only by every case; not analysed site by site in this pass"
     },
     "0x16c": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x170"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x170",
       "0x5c"
      ],
      "label_families": [
-      "callee result outside its set",
       "global g_is_mesh_started"
      ]
     },
     "0x174": {
-     "regress_class": "n",
-     "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "no in-domain case executes the site: the block is reached only under conditions no case sets in domain",
-     "beyond_domain_outcomes": [
+     "regress_class": "u",
+     "outcomes_reached": [
       "0x5c"
      ],
-     "label_families": [
-      "callee result outside its set"
-     ]
+     "class": "analysis debt",
+     "note": "executed one way only by every case; not analysed site by site in this pass"
     },
     "0x1d0": {
      "regress_class": "n",
@@ -1696,7 +1654,8 @@
      "class": "analysis debt",
      "note": "no in-domain case executes the site: the block is reached only under conditions no case sets in domain"
     }
-   }
+   },
+   "regraded_branch_coverage": "1/24"
   },
   "esp_mesh_encrypt_vnd_ie": {
    "readme_column": "in-domain caller",
@@ -1809,59 +1768,46 @@
    "branch_coverage": "0/44",
    "classes": [
     "analysis debt",
-    "case debt"
+    "approved (review 97)"
    ],
    "sites": {
-    "0x24": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0x26"
-     ],
-     "class": "analysis debt",
-     "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
-     "beyond_domain_outcomes": [
-      "0x8c"
-     ],
-     "label_families": [
-      "global g_log_level"
-     ]
-    },
     "0x8e": {
      "regress_class": "b",
-     "outcomes_reached": [],
-     "class": "case debt",
-     "note": "the NULL arm is excluded as in the guarded-args rows (guard-rows.txt), but no in-domain case reaches the site: the non-NULL arm needs an in-domain witness",
-     "beyond_domain_outcomes": [
-      "0x90",
+     "outcomes_reached": [
       "0xe4"
      ],
+     "class": "approved (review 97)",
+     "note": "guarded-args (mesh-cases addendum): every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
+     "beyond_domain_outcomes": [
+      "0x90"
+     ],
      "label_families": [
-      "global g_is_mesh_started",
-      "global g_log_level"
+      "global g_is_mesh_started"
      ]
     },
     "0xe6": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x11c"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x11c",
       "0xe8"
      ],
      "label_families": [
-      "global g_is_mesh_started",
       "global g_log_level"
      ]
     },
     "0x126": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x12c"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x128",
-      "0x12c"
+      "0x128"
      ],
      "label_families": [
       "global g_is_mesh_started"
@@ -1869,16 +1815,16 @@
     },
     "0x136": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x146"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x138",
-      "0x146"
+      "0x138"
      ],
      "label_families": [
-      "callee result outside its set",
-      "global g_is_mesh_started"
+      "callee result outside its set"
      ]
     },
     "0x142": {
@@ -1896,16 +1842,16 @@
     },
     "0x14c": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x192"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x14e",
-      "0x192"
+      "0x14e"
      ],
      "label_families": [
-      "callee result outside its set",
-      "global g_is_mesh_started"
+      "callee result outside its set"
      ]
     },
     "0x158": {
@@ -1956,26 +1902,27 @@
     },
     "0x19c": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x19e"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x19e",
       "0x1b8"
      ],
      "label_families": [
-      "callee result outside its set",
-      "global g_is_mesh_started"
+      "callee result outside its set"
      ]
     },
     "0x1b6": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x20a"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x1b8",
-      "0x20a"
+      "0x1b8"
      ],
      "label_families": [
       "global g_is_mesh_started"
@@ -2025,15 +1972,15 @@
     },
     "0x210": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x242"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x212",
-      "0x242"
+      "0x212"
      ],
      "label_families": [
-      "global g_is_mesh_started",
       "image-load screen"
      ]
     },
@@ -2053,12 +2000,13 @@
     },
     "0x24c": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x2e2"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x24e",
-      "0x2e2"
+      "0x24e"
      ],
      "label_families": [
       "global g_is_mesh_started"
@@ -2147,12 +2095,13 @@
     },
     "0x2f6": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x302"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x2f8",
-      "0x302"
+      "0x2f8"
      ],
      "label_families": [
       "global g_is_mesh_started"
@@ -2172,16 +2121,12 @@
      ]
     },
     "0x312": {
-     "regress_class": "n",
-     "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "no in-domain case executes the site: the block is reached only under conditions no case sets in domain",
-     "beyond_domain_outcomes": [
+     "regress_class": "u",
+     "outcomes_reached": [
       "0x6c"
      ],
-     "label_families": [
-      "global g_is_mesh_started"
-     ]
+     "class": "analysis debt",
+     "note": "executed one way only by every case; not analysed site by site in this pass"
     },
     "0x324": {
      "regress_class": "n",
@@ -2207,7 +2152,8 @@
      "class": "analysis debt",
      "note": "no in-domain case executes the site: the block is reached only under conditions no case sets in domain"
     }
-   }
+   },
+   "regraded_branch_coverage": "1/44"
   },
   "esp_mesh_get_conflict_root_state": {
    "readme_column": "in-domain caller",
@@ -4937,58 +4883,45 @@
    "branch_coverage": "0/17",
    "classes": [
     "analysis debt",
-    "case debt"
+    "approved (review 97)"
    ],
    "sites": {
-    "0x12": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0x14"
-     ],
-     "class": "analysis debt",
-     "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
-     "beyond_domain_outcomes": [
-      "0x68"
-     ],
-     "label_families": [
-      "global g_log_level"
-     ]
-    },
     "0x68": {
      "regress_class": "b",
-     "outcomes_reached": [],
-     "class": "case debt",
-     "note": "the NULL arm is excluded as in the guarded-args rows (guard-rows.txt), but no in-domain case reaches the site: the non-NULL arm needs an in-domain witness",
-     "beyond_domain_outcomes": [
-      "0x6a",
+     "outcomes_reached": [
       "0xbe"
      ],
+     "class": "approved (review 97)",
+     "note": "guarded-args (mesh-cases addendum): every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
+     "beyond_domain_outcomes": [
+      "0x6a"
+     ],
      "label_families": [
-      "global g_is_mesh_started",
-      "global g_log_level"
+      "global g_is_mesh_started"
      ]
     },
     "0xc0": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0xf6"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0xc2",
-      "0xf6"
+      "0xc2"
      ],
      "label_families": [
-      "global g_is_mesh_started",
       "global g_log_level"
      ]
     },
     "0xfc": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x100"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x100",
       "0x12e"
      ],
      "label_families": [
@@ -4997,11 +4930,12 @@
     },
     "0x10a": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x10c"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x10c",
       "0x5a"
      ],
      "label_families": [
@@ -5046,7 +4980,8 @@
       "global g_is_mesh_started"
      ]
     }
-   }
+   },
+   "regraded_branch_coverage": "1/17"
   },
   "esp_mesh_refresh_routing_table": {
    "readme_column": "in-domain caller",
@@ -5836,73 +5771,60 @@
    "branch_coverage": "0/24",
    "classes": [
     "analysis debt",
-    "case debt"
+    "approved (review 97)"
    ],
    "sites": {
-    "0x24": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0x26"
-     ],
-     "class": "analysis debt",
-     "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
-     "beyond_domain_outcomes": [
-      "0x8c"
-     ],
-     "label_families": [
-      "callee result outside its set"
-     ]
-    },
     "0x90": {
      "regress_class": "b",
-     "outcomes_reached": [],
-     "class": "case debt",
-     "note": "the NULL arm is excluded as in the guarded-args rows (guard-rows.txt), but no in-domain case reaches the site: the non-NULL arm needs an in-domain witness",
-     "beyond_domain_outcomes": [
-      "0x92",
+     "outcomes_reached": [
       "0x98"
      ],
+     "class": "approved (review 97)",
+     "note": "guarded-args (mesh-cases addendum): every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
+     "beyond_domain_outcomes": [
+      "0x92"
+     ],
      "label_families": [
-      "callee result outside its set",
       "global g_is_mesh_started"
      ]
     },
     "0xa0": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0xaa"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0xa4",
-      "0xaa"
+      "0xa4"
      ],
      "label_families": [
-      "callee result outside its set",
       "global g_is_mesh_started"
      ]
     },
     "0xba": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0xbe"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0xbe",
       "0xd8"
      ],
      "label_families": [
-      "callee result outside its set",
-      "global g_is_mesh_started"
+      "callee result outside its set"
      ]
     },
     "0xbe": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0xc0"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x92",
-      "0xc0"
+      "0x92"
      ],
      "label_families": [
       "global g_is_mesh_started"
@@ -5910,12 +5832,13 @@
     },
     "0xc4": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0xc6"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x92",
-      "0xc6"
+      "0x92"
      ],
      "label_families": [
       "global g_is_mesh_started"
@@ -5963,26 +5886,27 @@
     },
     "0x100": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x102"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x102",
       "0x10e"
      ],
      "label_families": [
-      "callee result outside its set",
-      "global g_is_mesh_started"
+      "callee result outside its set"
      ]
     },
     "0x10a": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x2ae"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x10e",
-      "0x2ae"
+      "0x10e"
      ],
      "label_families": [
       "global g_is_mesh_started"
@@ -6070,7 +5994,8 @@
       "global g_is_mesh_started"
      ]
     }
-   }
+   },
+   "regraded_branch_coverage": "1/24"
   },
   "esp_mesh_send_rtable_ack": {
    "readme_column": "in-domain caller",
@@ -6122,59 +6047,46 @@
    "branch_coverage": "0/44",
    "classes": [
     "analysis debt",
-    "case debt"
+    "approved (review 97)"
    ],
    "sites": {
-    "0x26": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0x28"
-     ],
-     "class": "analysis debt",
-     "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
-     "beyond_domain_outcomes": [
-      "0x8e"
-     ],
-     "label_families": [
-      "arguments no real call site passes"
-     ]
-    },
     "0x90": {
      "regress_class": "b",
-     "outcomes_reached": [],
-     "class": "case debt",
-     "note": "the NULL arm is excluded as in the guarded-args rows (guard-rows.txt), but no in-domain case reaches the site: the non-NULL arm needs an in-domain witness",
-     "beyond_domain_outcomes": [
-      "0x92",
+     "outcomes_reached": [
       "0xe6"
      ],
+     "class": "approved (review 97)",
+     "note": "guarded-args (mesh-cases addendum): every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
+     "beyond_domain_outcomes": [
+      "0x92"
+     ],
      "label_families": [
-      "arguments no real call site passes",
       "global g_is_mesh_started"
      ]
     },
     "0xf0": {
      "regress_class": "b",
-     "outcomes_reached": [],
-     "class": "case debt",
-     "note": "pathconst.out: no caller constant reaches the missing arm, but no in-domain case reaches the site, so the other arm needs an in-domain witness",
-     "beyond_domain_outcomes": [
-      "0x6e",
+     "outcomes_reached": [
       "0xf4"
      ],
+     "class": "approved (review 97)",
+     "note": "constant-args (path lemma, mesh-cases addendum): every call site passes a constant (callconst.out); under each one pathconst.py reaches only the arm an in-domain hand case reaches (pathconst.out, hand-cases.json)",
+     "beyond_domain_outcomes": [
+      "0x6e"
+     ],
      "label_families": [
-      "arguments no real call site passes",
-      "global g_is_mesh_started"
+      "arguments no real call site passes"
      ]
     },
     "0x104": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x10a"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x106",
-      "0x10a"
+      "0x106"
      ],
      "label_families": [
       "global g_is_mesh_started"
@@ -6182,54 +6094,41 @@
     },
     "0x126": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x12a"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x12a",
       "0x6ac"
      ],
      "label_families": [
-      "callee result outside its set",
       "global g_is_mesh_started"
      ]
     },
     "0x144": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x148"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x148",
       "0x27c"
      ],
      "label_families": [
-      "callee result outside its set",
-      "global g_is_mesh_started"
+      "callee result outside its set"
      ]
     },
     "0x154": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x15a"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x156",
-      "0x15a"
-     ],
-     "label_families": [
-      "callee result outside its set",
-      "global g_is_mesh_started"
-     ]
-    },
-    "0x17a": {
-     "regress_class": "b",
-     "outcomes_reached": [],
-     "class": "case debt",
-     "note": "pathconst.out: a caller constant under which the walk reaches the missing arm",
-     "beyond_domain_outcomes": [
-      "0x17e",
-      "0x286"
+      "0x156"
      ],
      "label_families": [
       "callee result outside its set"
@@ -6237,12 +6136,13 @@
     },
     "0x18c": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x1a0"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x190",
-      "0x1a0"
+      "0x190"
      ],
      "label_families": [
       "callee result outside its set"
@@ -6263,37 +6163,34 @@
     },
     "0x254": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x6e"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x258",
-      "0x6e"
-     ],
-     "label_families": [
-      "callee result outside its set",
-      "global g_is_mesh_started"
-     ]
-    },
-    "0x298": {
-     "regress_class": "n",
-     "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "no in-domain case executes the site: the block is reached only under conditions no case sets in domain",
-     "beyond_domain_outcomes": [
-      "0x304"
+      "0x258"
      ],
      "label_families": [
       "callee result outside its set"
      ]
     },
+    "0x298": {
+     "regress_class": "u",
+     "outcomes_reached": [
+      "0x304"
+     ],
+     "class": "analysis debt",
+     "note": "executed one way only by every case; not analysed site by site in this pass"
+    },
     "0x30c": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x310"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x310",
       "0x322"
      ],
      "label_families": [
@@ -6440,6 +6337,16 @@
       "callee result outside its set",
       "global g_is_mesh_started"
      ]
+    }
+   },
+   "regraded_branch_coverage": "2/44",
+   "closed_by_hand_cases": {
+    "0x17a": {
+     "arms": [
+      "0x17e",
+      "0x286"
+     ],
+     "cases": "oracle/rv32/mesh_ret_cases/esp_mesh_send_xon.json"
     }
    }
   },
@@ -9795,23 +9702,9 @@
    "branch_coverage": "0/28",
    "classes": [
     "analysis debt",
-    "case debt"
+    "approved (review 97)"
    ],
    "sites": {
-    "0x2a": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0x2c"
-     ],
-     "class": "analysis debt",
-     "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
-     "beyond_domain_outcomes": [
-      "0x86"
-     ],
-     "label_families": [
-      "callee result outside its set"
-     ]
-    },
     "0x2e": {
      "regress_class": "b",
      "outcomes_reached": [
@@ -9828,15 +9721,15 @@
     },
     "0x88": {
      "regress_class": "b",
-     "outcomes_reached": [],
-     "class": "case debt",
-     "note": "the NULL arm is excluded as in the guarded-args rows (guard-rows.txt), but no in-domain case reaches the site: the non-NULL arm needs an in-domain witness",
-     "beyond_domain_outcomes": [
-      "0x8a",
+     "outcomes_reached": [
       "0xd4"
      ],
+     "class": "approved (review 97)",
+     "note": "guarded-args (mesh-cases addendum): every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
+     "beyond_domain_outcomes": [
+      "0x8a"
+     ],
      "label_families": [
-      "callee result outside its set",
       "global g_is_mesh_started"
      ]
     },
@@ -9855,11 +9748,12 @@
     },
     "0xf6": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x1ee"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x1ee",
       "0xf8"
      ],
      "label_families": [
@@ -9895,75 +9789,76 @@
     },
     "0x1f0": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x1f4"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x1f4",
       "0x264"
      ],
      "label_families": [
-      "callee result outside its set",
-      "global g_is_mesh_started"
+      "callee result outside its set"
      ]
     },
     "0x264": {
      "regress_class": "b",
-     "outcomes_reached": [],
-     "class": "case debt",
-     "note": "the NULL arm is excluded as in the guarded-args rows (guard-rows.txt), but no in-domain case reaches the site: the non-NULL arm needs an in-domain witness",
+     "outcomes_reached": [
+      "0x268"
+     ],
+     "class": "approved (review 97)",
+     "note": "guarded-args (mesh-cases addendum): every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
      "beyond_domain_outcomes": [
-      "0x268",
       "0x2f4"
      ],
      "label_families": [
-      "callee result outside its set",
       "global g_is_mesh_started"
      ]
     },
     "0x274": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x2fa"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x278",
-      "0x2fa"
+      "0x278"
      ],
      "label_families": [
-      "callee result outside its set",
       "global g_log_level"
      ]
     },
     "0x318": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x31a"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x31a",
       "0x3aa"
      ],
      "label_families": [
-      "callee result outside its set",
-      "global g_is_mesh_started"
+      "callee result outside its set"
      ]
     },
     "0x36a": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x2f4"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x2f4",
       "0x36c"
      ],
      "label_families": [
-      "callee result outside its set",
-      "global g_is_mesh_started"
+      "callee result outside its set"
      ]
     }
-   }
+   },
+   "regraded_branch_coverage": "1/28"
   },
   "mesh_process_root_candidate": {
    "readme_column": "in-domain caller",
@@ -11759,8 +11654,7 @@
    "readme_column": "in-domain caller",
    "branch_coverage": "2/11",
    "classes": [
-    "analysis debt",
-    "case debt"
+    "analysis debt"
    ],
    "sites": {
     "0x28": {
@@ -11816,47 +11710,15 @@
      "label_families": [
       "global g_log_level"
      ]
-    },
-    "0xac": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0xae"
-     ],
-     "class": "analysis debt",
-     "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
-     "beyond_domain_outcomes": [
-      "0x116"
-     ],
-     "label_families": [
-      "arguments no real call site passes"
-     ]
-    },
+    }
+   },
+   "regraded_branch_coverage": "5/11",
+   "closed_by_hand_cases": {
     "0xf8": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0x76"
-     ],
-     "class": "case debt",
-     "note": "pathconst.out: a caller constant under which the walk reaches the missing arm",
-     "beyond_domain_outcomes": [
+     "arms": [
       "0xfc"
      ],
-     "label_families": [
-      "global g_log_level"
-     ]
-    },
-    "0x104": {
-     "regress_class": "b",
-     "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
-     "beyond_domain_outcomes": [
-      "0x106",
-      "0x76"
-     ],
-     "label_families": [
-      "global g_log_level"
-     ]
+     "cases": "oracle/rv32/mesh_ret_cases/mesh_set_self_organized.json"
     }
    }
   },
@@ -12897,8 +12759,7 @@
    "branch_coverage": "4/30",
    "classes": [
     "analysis debt",
-    "approved (review 94)",
-    "case debt"
+    "approved (review 94)"
    ],
    "sites": {
     "0x1e": {
@@ -12915,20 +12776,6 @@
       "global g_log_level"
      ]
     },
-    "0xa2": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0xa6"
-     ],
-     "class": "case debt",
-     "note": "pathconst.out: a caller constant under which the walk reaches the missing arm",
-     "beyond_domain_outcomes": [
-      "0x352"
-     ],
-     "label_families": [
-      "global g_mesh_ext_cfg"
-     ]
-    },
     "0xac": {
      "regress_class": "b",
      "outcomes_reached": [
@@ -12938,20 +12785,6 @@
      "note": "constant-args (path lemma): every call site passes a constant (callconst.out); under each one pathconst.py reaches the site only on the in-domain arm or not at all",
      "beyond_domain_outcomes": [
       "0xb0"
-     ],
-     "label_families": [
-      "global g_mesh_ext_cfg"
-     ]
-    },
-    "0x11c": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0x11e"
-     ],
-     "class": "analysis debt",
-     "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
-     "beyond_domain_outcomes": [
-      "0x1d2"
      ],
      "label_families": [
       "global g_mesh_ext_cfg"
@@ -12967,55 +12800,25 @@
     },
     "0x1de": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x1e2"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x1e2",
       "0x254"
      ],
      "label_families": [
       "global g_mesh_ext_cfg"
      ]
     },
-    "0x1ea": {
-     "regress_class": "b",
-     "outcomes_reached": [],
-     "class": "case debt",
-     "note": "pathconst.out: a caller constant under which the walk reaches the missing arm",
-     "beyond_domain_outcomes": [
-      "0x1ee",
-      "0x26e"
-     ],
-     "label_families": [
-      "global g_mesh_ext_cfg",
-      "global g_mesh_topology"
-     ]
-    },
     "0x218": {
-     "regress_class": "n",
-     "outcomes_reached": [],
-     "class": "analysis debt",
-     "note": "no in-domain case executes the site: the block is reached only under conditions no case sets in domain",
-     "beyond_domain_outcomes": [
+     "regress_class": "u",
+     "outcomes_reached": [
       "0x21a"
      ],
-     "label_families": [
-      "global g_mesh_ext_cfg"
-     ]
-    },
-    "0x238": {
-     "regress_class": "b",
-     "outcomes_reached": [],
      "class": "analysis debt",
-     "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
-     "beyond_domain_outcomes": [
-      "0x1fe",
-      "0x23c"
-     ],
-     "label_families": [
-      "global g_mesh_ext_cfg"
-     ]
+     "note": "executed one way only by every case; not analysed site by site in this pass"
     },
     "0x282": {
      "regress_class": "b",
@@ -13055,16 +12858,33 @@
     },
     "0x36a": {
      "regress_class": "b",
-     "outcomes_reached": [],
+     "outcomes_reached": [
+      "0x36c"
+     ],
      "class": "analysis debt",
      "note": "the other arm was reached only by labelled (beyond-domain) cases; libmesh census fields get no twins (targets._w5x_stub_domain: writers set fields together), so an in-domain witness needs coherent-state cases, or the site needs a proof that the arm requires the labelled condition",
      "beyond_domain_outcomes": [
-      "0x36c",
       "0x380"
      ],
      "label_families": [
       "global g_mesh_ext_cfg"
      ]
+    }
+   },
+   "regraded_branch_coverage": "8/30",
+   "closed_by_hand_cases": {
+    "0xa2": {
+     "arms": [
+      "0x352"
+     ],
+     "cases": "oracle/rv32/mesh_ret_cases/mesh_update_route_table.json"
+    },
+    "0x1ea": {
+     "arms": [
+      "0x1ee",
+      "0x26e"
+     ],
+     "cases": "oracle/rv32/mesh_ret_cases/mesh_update_route_table.json"
     }
    }
   },

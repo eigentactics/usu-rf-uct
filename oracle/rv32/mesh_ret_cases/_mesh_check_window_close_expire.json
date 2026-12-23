@@ -1,0 +1,35 @@
+{
+ "function": "_mesh_check_window_close_expire",
+ "family": "mesh-ret",
+ "generator": "hand (mesh-cases, 2026-12-22)",
+ "cases": [
+  {
+   "base": 0,
+   "args": [
+    0,
+    0
+   ],
+   "diff": [
+    [
+     8496,
+     "01000000000000008096980000000000"
+    ]
+   ],
+   "ret_by_cb": {
+    "osi_slot_264": [
+     {
+      "ret": 209715200,
+      "hi": 0
+     },
+     {
+      "ret": 209715200,
+      "hi": 0
+     }
+    ]
+   },
+   "generator": "hand (mesh-cases, 2026-12-22)",
+   "credited": "0xc2->0x19c",
+   "domain": "a0 = 0 as esp_mesh_get_vnd_roots_len's first call site passes (a1 is not constrained by any call site); s_mesh_roots_ie_life entry 0 open (flag 1, opened at 10 s); _esp_timer_get_time returns 209.7 s at both calls (monotonic, after the open time), so the life window (about 123 s) has expired"
+  }
+ ]
+}

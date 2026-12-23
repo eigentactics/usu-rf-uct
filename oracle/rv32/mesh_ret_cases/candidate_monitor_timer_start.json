@@ -1,0 +1,55 @@
+{
+ "function": "candidate_monitor_timer_start",
+ "family": "mesh-ret",
+ "generator": "hand (mesh-cases, 2026-12-22)",
+ "cases": [
+  {
+   "base": 1,
+   "args": [
+    8,
+    0
+   ],
+   "diff": [
+    [
+     9416,
+     "03000000"
+    ],
+    [
+     9432,
+     "01"
+    ],
+    [
+     13948,
+     "00"
+    ]
+   ],
+   "credited": "0x46->0x4a, 0x4c->0x50",
+   "domain": "a0 = 8, a1 = 0 as mesh_nwk_task_main's call site passes; self-organized network (g_mesh_self_organized 1, stored by mesh_set_self_organized), non-root node (g_mesh_is_root 0, stored by mesh_set_type), g_log_level 3 (set by esp_wifi_init), parent-monitor config disabled (zero-initialised)",
+   "generator": "hand (mesh-cases, 2026-12-22)"
+  },
+  {
+   "base": 1,
+   "args": [
+    41,
+    0
+   ],
+   "diff": [
+    [
+     9416,
+     "03000000"
+    ],
+    [
+     9432,
+     "01"
+    ],
+    [
+     13948,
+     "00"
+    ]
+   ],
+   "credited": "0x160->0x16a",
+   "domain": "a0 = 41, a1 = 0 as mesh_nwk_task_main's call site passes; same node state as the a0 = 8 case (self-organized, non-root, g_log_level 3, parent-monitor config disabled)",
+   "generator": "hand (mesh-cases, 2026-12-22)"
+  }
+ ]
+}

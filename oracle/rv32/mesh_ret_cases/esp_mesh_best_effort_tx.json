@@ -1,0 +1,49 @@
+{
+ "function": "esp_mesh_best_effort_tx",
+ "family": "mesh-ret",
+ "generator": "hand (mesh-cases, 2026-12-22)",
+ "cases": [
+  {
+   "base": 11,
+   "args": [
+    4204544,
+    4204928,
+    0,
+    0
+   ],
+   "diff": [
+    [
+     5760,
+     "01"
+    ],
+    [
+     8580,
+     "802f4000"
+    ],
+    [
+     10240,
+     "00294000"
+    ],
+    [
+     10244,
+     "4000"
+    ],
+    [
+     10246,
+     "18fe34a1b2c3"
+    ],
+    [
+     10258,
+     "00"
+    ],
+    [
+     10514,
+     "00000000"
+    ]
+   ],
+   "generator": "hand (mesh-cases, 2026-12-22)",
+   "credited": "0x122->0x158",
+   "domain": "mesh_tx_task_main / mesh_xon_task_main call: a1 the caller's stack error slot (non-NULL), a0 a queued context whose data pointer is set (64-byte frame, destination MAC at +6, interface byte 0, header flag word 0); g_is_mesh_started 1 (esp_mesh_start), g_log_level 3 with the adapter installed (esp_wifi_init); the ack-state mailbox handle an arena address (a non-NULL handle the queue create returns); esp_wifi_mesh_tx returns 0 and the ack-state receive times out (0), the stubs' ordinary results"
+  }
+ ]
+}

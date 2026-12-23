@@ -1,0 +1,116 @@
+{
+ "function": "mesh_update_route_table",
+ "family": "mesh-ret",
+ "generator": "hand (mesh-cases, 2026-12-22)",
+ "cases": [
+  {
+   "base": 3,
+   "args": [
+    0,
+    1,
+    0
+   ],
+   "diff": [
+    [
+     6837,
+     "06"
+    ],
+    [
+     8460,
+     "0200"
+    ],
+    [
+     8480,
+     "0400"
+    ],
+    [
+     8500,
+     "803a4000"
+    ],
+    [
+     14976,
+     "18fe34a1b2c118fe34a1b2c2"
+    ]
+   ],
+   "credited": "0xa2->0x352",
+   "domain": "a1 = 1, a2 = 0 as esp_mesh_delete_sub_children passes, a0 = 0 (child index below max_connection); g_mesh_ext_cfg max_connection 6 (in esp_mesh_set_ap_connections' 1..10); child 0 holds a sub-route table of 2 addresses in a 4-entry buffer (count <= capacity, buffer from mesh_malloc), as this body's own add path leaves it",
+   "generator": "hand (mesh-cases, 2026-12-22)"
+  },
+  {
+   "base": 3,
+   "args": [
+    0,
+    2,
+    0
+   ],
+   "diff": [
+    [
+     6837,
+     "06"
+    ],
+    [
+     8460,
+     "0200"
+    ],
+    [
+     8480,
+     "0400"
+    ],
+    [
+     8500,
+     "803a4000"
+    ],
+    [
+     14976,
+     "18fe34a1b2c118fe34a1b2c2"
+    ]
+   ],
+   "ret_by_cb": {
+    "mesh_malloc": [
+     4208896
+    ]
+   },
+   "credited": "0x1ea->0x1ee",
+   "domain": "a1 = 2, a2 = 0 as esp_mesh_monitor_nonassociated_children (+438) passes, a0 = 0; same child table state as above; mesh_malloc succeeds with a distinct arena buffer (ALLOC success value)",
+   "generator": "hand (mesh-cases, 2026-12-22)"
+  },
+  {
+   "base": 3,
+   "args": [
+    0,
+    2,
+    1
+   ],
+   "diff": [
+    [
+     6837,
+     "06"
+    ],
+    [
+     8460,
+     "0200"
+    ],
+    [
+     8480,
+     "0400"
+    ],
+    [
+     8500,
+     "803a4000"
+    ],
+    [
+     14976,
+     "18fe34a1b2c118fe34a1b2c2"
+    ]
+   ],
+   "ret_by_cb": {
+    "mesh_malloc": [
+     4208896
+    ]
+   },
+   "credited": "0x1ea->0x26e",
+   "domain": "a1 = 2, a2 = 1 as esp_mesh_check_nonassociated_children and esp_mesh_remove_nonassociated_children pass, a0 = 0; same child table state; mesh_malloc succeeds with a distinct arena buffer",
+   "generator": "hand (mesh-cases, 2026-12-22)"
+  }
+ ]
+}
