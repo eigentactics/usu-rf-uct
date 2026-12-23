@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # Lemma (recorded argument): the TIM-bitmap index of ieee80211_set_tim is at most 1 (g_ic+431..432)
 
-Lane: claude/pt-getie, 2026-12-22. Revised after review 89 (CHANGES: F1–F5).
+Lane: claude/pt-getie, 2026-12-22. Revised after review 89 (CHANGES: F1–F5) and review 92 (CHANGES: R1, R2).
 
 **Status: argument recorded; analysis debt.** The argument gates on heap-object fields:
 
@@ -20,8 +20,11 @@ node (and vap, `g_wifi_nvs`) points-to result. It closes that row once the node 
 
 Mechanical checks: [settim_check.py](settim_check.py) recomputes the censuses from the pinned `libnet80211.a`
 (ESP-IDF v6.1.1, esp32c3) and compares them with [settim_sites.json](settim_sites.json) (counts and set hashes).
-`--list` prints the site lists for a reviewer. `--controls` appends review 89's mutation objects (`ctl/m_*.S`); each
-must be detected.
+`--list` prints the site lists for a reviewer. `--controls` appends each mutation object in `ctl/` to its own copy of
+the archive, and each must be detected. The objects are review 89's `m_caught` and `m_addr`, and review 92's
+single-pattern objects: `s1`–`s5` (sb at 38, sw at 36, an addi-derived base at 38, `li 16`/`sw 12`, `or 48`/`sw 12`),
+`o1` (a constant through a join), `o2` (a call's result), `o3` (an addi base through a join) and `o5` (a copy of
+another object's +12).
 
 ## Statement
 
@@ -44,9 +47,12 @@ The index is therefore at most `(aid & 0x3fff) >> 3`.
 
 ### P1: writers of a node's AID halfword
 
-**The census (C1).** It takes every store (`sb`/`sh`/`sw`) whose bytes overlap offsets 38..39 of a non-sp base,
-either directly or through an `addi`-derived base register. There are 26 sites. Review 89 classified them, and
-`--list` prints them.
+**The census (C1).** It takes every store (`sb`/`sh`/`sw`) whose bytes may overlap offsets 38..39 of a non-sp base,
+either directly or through an `addi`-derived base register. The census is join- and call-aware: when the reaching
+`addi` does not reach the store cleanly, every `addi` constant of that register in the function counts, plus 0. There
+are 35 sites, and `--list` prints them. Review 89 classified 26 of them (F2). The other 9 come only from the
+join-aware widening (a base register with another `addi` constant elsewhere in its function); their classification is
+open debt (see R2 below).
 
 **The two real AID writes:**
 
@@ -104,15 +110,27 @@ Each pool's vif is therefore fixed.
 | `cnx_node_leave` | guarded by bit 4 (+0x1ba); returns early for the vif's bss node | bit 4: C3 |
 | one further caller: held (private); see coordinator | the `hostap_input` node register | verified privately and in review 89 |
 
-**Bit 4 (C3).** Every non-sp store to offset 12 is classified by its value's last definition: a constant, `ori`/`or`
-with a constant, a mask, or a copy of the flag word. 127 sites may set bit 4. The census is pinned by count and hash.
+**Bit 4 (C3).** Every non-sp store to offset 12 is checked. A value counts as bit-4-free only through a single
+reaching definition, meaning no join point and no call lies between that definition and the store. The definition
+must be one of:
+
+- a bit-4-free constant;
+- a mask without bit 4;
+- `ori`/`or` with bit-4-free constants over such a value;
+- a reload of the flag word through the same base register.
+
+All other stores may set bit 4. There are 143 such sites, pinned by count and hash.
 
 - On a node, only `ieee80211_node_pwrsave` (+0x22/+0x34) sets bit 4. It does so on the `hostap_input` node and on the
   softAP's bss node.
 - Every other site writes an object that is not a node, or writes a value whose bit 4 is clear. That includes the
   whole-word flag writes in `hostap_recv_mgmt`, `hostap_auth_open` and `create_new_bss_for_sa_query_failed_sta`
   (constants without bit 4).
-- Classified by review 89 (its st12 census).
+- **Open debt (review 92, R2).** No per-site node/non-node classification of the 143 C3 sites, or of the 9
+  join-derived C1 sites, is recorded. Review 89 classified categories, not sites. Review 92 checked four of the new C3
+  sites by hand (`ieee80211_ccmp_decrypt`, `ieee80211_ioctl_process`, `offchan_roc_req`, `scan_set_default_params`),
+  and all have bases that are not nodes. The full classification is open, and P3's "only node_pwrsave sets bit 4 on a
+  node" rests on it. Like the rest of the lemma, it is superseded by a node points-to result.
 
 **Named assumptions.** The vif split depends on pointer identity with `g_ic+16`/`+20`. Two assumptions are therefore
 named:
