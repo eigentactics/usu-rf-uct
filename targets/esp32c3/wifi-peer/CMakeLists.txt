@@ -50,6 +50,7 @@ option(C3_PEER_MESH_SELF "Mesh scenarios: self-organised, no fixed root, the rou
 option(C3_PEER_MESH_FOLLOW "Mesh scenarios: the peer child follows the root's channel switch (scenario w)" OFF)
 option(C3_PEER_MESH_LAYERS3 "Mesh scenarios: max layer 3 (QUEUE-2 S5 redesign)" OFF)
 option(C3_PEER_MESH_SLOTS2 "Mesh scenarios: two mesh-AP child slots (QUEUE-2 S5 redesign)" OFF)
+option(C3_PEER_MESH_NOCONFLICT "Mesh scenarios: esp_mesh_allow_root_conflicts(false) before esp_mesh_start (QUEUE-2 S4 B redo, qs4c/qs4d)" OFF)
 option(C3_PEER_MESH_BI1000 "Mesh scenarios: esp_mesh_set_beacon_interval(1000) before esp_mesh_start (QUEUE-2 S4)" OFF)
 option(C3_PEER_MESH_ROUTER_BSSID "Mesh scenarios: the mesh config carries the rig AP's BSSID as router BSSID (scenario m4)" OFF)
 # Scenario z9 (n80-triage Q4): an open SoftAP (SSID C3_PEER_SSID, MAC C3_PEER_AP_MAC, rig channel) whose beacons and probe

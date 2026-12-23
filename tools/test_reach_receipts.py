@@ -232,6 +232,60 @@ class StaticCopyAttribution(unittest.TestCase):
         self.assertIsNone(rr.static_copy_key(self.ENTRIES, self.row(sta, "unlisted_caller", ap)))
 
 
+class StaticHelperAttribution(unittest.TestCase):
+    """Coordinator ruling 2026-12-22 (n80 QUEUE-2 P5): the static helper recv_action stands for
+    hostap_recv_mgmt only while a reference scan shows it is defined once in that body's source and
+    referenced only inside the body's definition. Every broken variant fails closed."""
+    SRC = "targets/esp32c3/baseline/main/rate_helpers/hostap_recv_mgmt.c"
+    GOOD = ("static void recv_action(int a);\n"
+            "/* recv_action in a comment does not count */\n"
+            "static void recv_action(int a)\n{\n    if (a) { a++; }\n}\n\n"
+            "void hostap_recv_mgmt(int a)\n{\n    if (a) {\n        recv_action(a);\n    }\n}\n")
+    AP = "ieee80211_is_action_category_robust"
+    STA = "ieee80211_is_action_category_robust@ieee80211_sta.o"
+
+    def entries(self):
+        e = copy.deepcopy(StaticCopyAttribution.ENTRIES)
+        e["hostap_recv_mgmt"]["source"] = self.SRC
+        return e
+
+    def check(self, text, other=None):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / self.SRC
+            src.parent.mkdir(parents=True)
+            src.write_text(text)
+            if other:
+                (src.parent / "other.c").write_text(other)
+            e = self.entries()
+            row = {"key": self.AP, "member": "ieee80211_hostap.o", "caller": "recv_action", "shared_with": [self.STA]}
+            sta_row = {"key": self.STA, "member": "ieee80211_sta.o", "caller": "recv_action", "shared_with": [self.AP]}
+            self.assertIsNone(rr.static_copy_key(e, sta_row, tmp))  # never the other member's copy
+            return rr.helper_body(e, "recv_action", tmp), rr.static_copy_key(e, row, tmp)
+
+    def test_helper_inside_body_is_credited(self):
+        self.assertEqual(self.check(self.GOOD), ("hostap_recv_mgmt", self.AP))
+
+    def test_reference_outside_body_fails_closed(self):
+        self.assertEqual(self.check(self.GOOD + "void other(void) { recv_action(1); }\n"), (None, None))
+
+    def test_reference_in_another_file_fails_closed(self):
+        self.assertEqual(self.check(self.GOOD, "void x(void) { recv_action(1); }\n"), (None, None))
+        self.assertEqual(self.check(self.GOOD, "static void recv_action(int a) { }\n"), (None, None))
+
+    def test_not_static_or_two_definitions_fails_closed(self):
+        self.assertEqual(self.check(self.GOOD.replace("static void recv_action(int a)\n{", "void recv_action(int a)\n{")),
+                         (None, None))
+        self.assertEqual(self.check(self.GOOD + "static void recv_action(int a)\n{\n}\n"), (None, None))
+
+    def test_never_called_fails_closed(self):
+        self.assertEqual(self.check(self.GOOD.replace("        recv_action(a);\n", "")), (None, None))
+
+    def test_real_tree_passes_the_scan(self):
+        import json as _json
+        entries = _json.loads((ROOT / "ledger/esp32c3.json").read_text())["entries"]
+        self.assertEqual(rr.helper_body(entries, "recv_action"), "hostap_recv_mgmt")
+
+
 class DryRun(Fixture):
     """--dry-run writes nothing: ledger, receipts and the classification file are byte-identical
     afterwards (2026-12-19: apply ignored --dry-run and rewrote a working tree's ledger)."""

@@ -1732,3 +1732,25 @@ All boards were restored and read back after every round.
   non-blocking passive scan start, 20 times. The connect path cancels the running scan and starts its own.
   - All 20 scans started and all 20 connects returned 0 and joined over OWE, in retail and source.
   - The pair was still not entered.
+
+## QUEUE-2 P5: the hostap.o copy of ieee80211_is_action_category_robust whole (2026-12-23)
+
+The coordinator ruled on 2026-12-22 that the static helper `recv_action` may stand for `hostap_recv_mgmt`. Our
+`hostap_recv_mgmt.c` splits the action branch of retail `hostap_recv_mgmt` into `recv_action`. The ruling
+applies once a reference scan shows that `recv_action`'s only caller is `hostap_recv_mgmt`.
+
+`tools/reach_receipts.py` now has a `STATIC_HELPER_OF` table, `{recv_action: hostap_recv_mgmt}`. It also has
+the pair `(ieee80211_is_action_category_robust, recv_action)` in `STATIC_COPY_CALLERS`. `helper_body` runs the
+reference scan each time the pair is used, with comments ignored, and fails closed unless all of these hold:
+- the helper is a `static` defined once, in the body entry's own source file;
+- no other file under `targets/` names it;
+- every other reference in that file (a prototype aside) lies inside the body's definition.
+
+The existing member checks then apply to the body the helper stands for. The `ieee80211_sta.o` copy's row with
+the same caller therefore still credits nothing. `tools/test_reach_receipts.py` (`StaticHelperAttribution`) tests
+the passing case, five fail-closed variants and the real tree.
+
+`reach_receipts.py promote --fixture c3-snowball-08/libnet80211 --archive libnet80211.a` then moved
+`ieee80211_is_action_category_robust` (`ieee80211_hostap.o`) from candidate to whole. The receipt has two
+coverage observations, both with caller `recv_action`: round apiz8 and the libpp round pq2. No board run was
+needed.
