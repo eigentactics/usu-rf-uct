@@ -1,0 +1,371 @@
+{
+ "archive": "libphy.a",
+ "bodies": {
+  "get_dc_value": {
+   "callers": [
+    "librftest.a:wifi.o:module_test_print"
+   ],
+   "idf_refs": "none",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at esp_en_retest, which nothing calls: librftest.a esp_en_retest: a headerless ATE entry on the rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "esp_en_retest"
+   ],
+   "was": "cert-test-only"
+  },
+  "meas_tone_pwr_db": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "other chips' ROM linker scripts only (esp32c6)",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "pbus_print": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "examples/ieee802154/components/cmd_ieee802154_debug (a weak fallback and a call under CONFIG_IEEE802154_PRINT_PHY_REG), used only by the ieee802154_cli and openthread ot_rcp examples, whose supported targets exclude the ESP32-C3 (no SOC_IEEE802154_SUPPORTED: it has no 802.15.4 radio)",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "phy_bt_power_track": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "other chips' ROM linker scripts only (esp32c2)",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "phy_cal_print": {
+   "callers": [
+    "librftest.a:rf_test.o:module_test_cal_print"
+   ],
+   "idf_refs": "examples/ieee802154/components/cmd_ieee802154_debug (a weak fallback and a call under CONFIG_IEEE802154_PRINT_PHY_REG), used only by the ieee802154_cli and openthread ot_rcp examples, whose supported targets exclude the ESP32-C3 (no SOC_IEEE802154_SUPPORTED: it has no 802.15.4 radio)",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "phy_chan_pwr_backoff": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "none",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "phy_current_level_set": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "other chips' ROM linker scripts only (esp32c2)",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "phy_delay_cal_phase": {
+   "callers": [
+    "libphy.a:phy_analog_cal.o:phy_ftm_delay_cal"
+   ],
+   "idf_refs": "none",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "phy_ftm_delay_cal": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "none",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "phy_get_adc_rand": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "other chips' ROM linker scripts only (esp32c2)",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "phy_get_cca_cnt": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "other chips' ROM linker scripts only (esp32c5, esp32c61, esp32s31)",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "phy_get_noise_floor": {
+   "callers": [
+    "libphy.a:phy_api.o:phy_get_rssi",
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "other chips' ROM linker scripts only (esp32c5, esp32c61, esp32s31)",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "phy_get_rssi": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "other chips' ROM linker scripts only (esp32c5, esp32c61, esp32s31)",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "phy_get_sig_phase": {
+   "callers": [
+    "libphy.a:phy_analog_cal.o:phy_delay_cal_phase"
+   ],
+   "idf_refs": "none",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "phy_i2c_check": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "examples/ieee802154/components/cmd_ieee802154_debug (a weak fallback and a call under CONFIG_IEEE802154_PRINT_PHY_REG), used only by the ieee802154_cli and openthread ot_rcp examples, whose supported targets exclude the ESP32-C3 (no SOC_IEEE802154_SUPPORTED: it has no 802.15.4 radio)",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "phy_rx_gain_check": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "none",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "phy_set_11b_param": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "none",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "phy_set_cca_cnt": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "other chips' ROM linker scripts only (esp32c5, esp32c61, esp32s31)",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "phy_set_rate": {
+   "callers": "WifiTxStart (librftest) <- esp_tx_func_org <- esp_tx_func <- esp_phy_wifi_tx",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test Wi-Fi TX command esp_phy_wifi_tx (no RX, init or other cert-test path reaches it). Coordinator ruling 2026-12-23: cert-test TX is allowed only with a trusted on-air power read-back, and this rig cannot give one: in evidence/c3-cert-01 (power-check sessions A and B, retail image only, backoff 48 = 12 dB under the 20 dBm 1 Mbps target, firmware PHY max read-back 40 qdBm) the monitor card did not observe the test frames at all (session B: 0 matching frames of 4,570 captured; the 20 frames of session A are unattributable, probably another sender). No reach round was run; no more cert TX in this lane.",
+   "was": "cert-test-only"
+  },
+  "phy_tx_gain_print": {
+   "callers": [
+    "libphy.a:phy_debug.o:phy_cal_print"
+   ],
+   "idf_refs": "none",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "phy_txtone_start": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "none",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "pocket_sar_power": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "none",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "rfrx_sat_cal_init": {
+   "callers": [
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "none",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "set_adc_rand": {
+   "callers": [
+    "libphy.a:phy_feature.o:phy_get_adc_rand"
+   ],
+   "idf_refs": "other chips' ROM linker scripts only (esp32c2)",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at run_rftest_case, which nothing calls: librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "start_tx_tone": {
+   "callers": [
+    "librftest.a:wifi.o:force_txtone",
+    "librftest.a:wifi.o:get_rx_tone_pwr",
+    "librftest.a:wifi.o:run_rftest_case"
+   ],
+   "idf_refs": "none",
+   "now": "no-c3-caller",
+   "reason": "every path from the body ends at get_rx_tone_pwr / run_rftest_case, which nothing calls: libphy.a get_rx_tone_pwr: no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. librftest.a wifi.o run_rftest_case: the factory ATE command dispatcher; a headerless export (no ESP-IDF header declares it) on the baseline CMake rftest_ate_only list; no relocation in any pinned C3 archive and no ESP-IDF v6.1.1 source or example names it. Even a CONFIG_ESP_PHY_ENABLE_CERT_TEST build has no caller; the cert-test entry points (esp_phy_rftest_init and the esp_phy_* commands of esp_phy_cert_test.h) do not reach it.",
+   "rom": "no C3 ROM linker-script name and no C3 ROM ELF symbol",
+   "roots": [
+    "get_rx_tone_pwr",
+    "run_rftest_case"
+   ],
+   "was": "cert-test-only"
+  },
+  "target_power_backoff": {
+   "callers": "esp_tx_func_org (librftest) <- esp_tx_func <- esp_phy_wifi_tx",
+   "now": "rig-gap",
+   "reason_and_attempts": "reached only from the cert-test Wi-Fi TX command esp_phy_wifi_tx (no RX, init or other cert-test path reaches it). Coordinator ruling 2026-12-23: cert-test TX is allowed only with a trusted on-air power read-back, and this rig cannot give one: in evidence/c3-cert-01 (power-check sessions A and B, retail image only, backoff 48 = 12 dB under the 20 dBm 1 Mbps target, firmware PHY max read-back 40 qdBm) the monitor card did not observe the test frames at all (session B: 0 matching frames of 4,570 captured; the 20 frames of session A are unattributable, probably another sender). No reach round was run; no more cert TX in this lane.",
+   "was": "cert-test-only"
+  }
+ },
+ "date": "2026-12-23",
+ "evidence": {
+  "archives_searched": [
+   "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app.a",
+   "components/bt/controller/lib_esp32c3_family/esp32c3/libbtdm_app_flash.a",
+   "components/esp_coex/lib/esp32c3/libcoexist.a",
+   "components/esp_phy/lib/esp32c3/libbtbb.a",
+   "components/esp_phy/lib/esp32c3/libbttestmode.a",
+   "components/esp_phy/lib/esp32c3/libphy.a",
+   "components/esp_phy/lib/esp32c3/librftest.a",
+   "components/esp_wifi/lib/esp32c3/libcore.a",
+   "components/esp_wifi/lib/esp32c3/libespnow.a",
+   "components/esp_wifi/lib/esp32c3/libmesh.a",
+   "components/esp_wifi/lib/esp32c3/libnet80211.a",
+   "components/esp_wifi/lib/esp32c3/libpp.a",
+   "components/esp_wifi/lib/esp32c3/libsmartconfig.a",
+   "components/esp_wifi/lib/esp32c3/libwapi.a",
+   "components/openthread/lib/esp32c3/libopenthread_br.a"
+  ],
+  "census": "tools/caller_census.py --archive libphy.a (every relocation naming the body in every pinned C3 archive, transitive roots, word matches in ESP-IDF v6.1.1 components/ and examples/, C3 ROM linker scripts and rev0/rev3/rev101 ROM ELFs); the rows are reproduced per body below",
+  "cert_test_entries_checked": "esp_phy_rftest_config, esp_phy_rftest_init, esp_phy_tx_contin_en, esp_phy_cbw40m_en, esp_phy_wifi_tx, esp_phy_test_start_stop, esp_phy_wifi_rx, esp_phy_wifi_tx_tone, esp_phy_ble_tx, esp_phy_ble_rx, esp_phy_bt_tx_tone, esp_phy_get_rx_result (esp_phy_cert_test.h): none reaches any of the 24 in the relocation call graph of libphy, librftest, libbttestmode and libbtbb",
+  "gate": "targets/esp32c3/baseline/CMakeLists.txt rftest_ate_only (ESP_TEST_GPIO, burn_in_test, ..., esp_en_retest, ..., run_rftest_case, ...): librftest bodies kept out of the link pins because only the factory ATE firmware calls them",
+  "idf_trees_searched": [
+   "components",
+   "examples"
+  ]
+ },
+ "history": [
+  "2026-12-23 c3-cert-01: 24 ATE-only bodies no-c3-caller; phy_set_rate and target_power_backoff rig-gap (coordinator rulings of 2026-12-23)"
+ ],
+ "not_included": {
+  "phy_11p_set": "left cert-test-only: chip_v7_set_chan calls it only when a PHY parameter byte (chip_v7_set_chan's second base, +239) is non-zero, which none of the cert-test init, RX or TX entry points set; its other caller is run_rftest_case. Linked and wrapped in all cert-01 rounds, never entered. Raised with the coordinator.",
+  "phy_set_freq, phy_version_print, RFChannelSel, tx_pwctrl_background, ram_tx_pwctrl_background": "reached in the cert-test init and RX rounds (evidence/c3-cert-01); whole with receipts",
+  "rom_phy_freq_mem_backup": "left as it was (cert-test-only, ledger class rom-bound): it is ROM-bound (esp32c3.rom.eco3.ld binds it to 0x40001c20) and has a second root, phy_dig_reg_backup, which ESP-IDF's phy_init.c calls, so it is not ATE-only. The ROM-override rounds that link it (snowball-03, -07, -08 libpp and libnet80211 reached.json files) list it as not reached; it needs a ROM-override round that exercises the PHY digital-register backup. Raised with the coordinator."
+ },
+ "ruling": "coordinator, 2026-12-23 (lane c3-cert): bodies whose only roots are the factory-ATE entries run_rftest_case / esp_en_retest take no-c3-caller, as for the 2026-12-20 ruling on headerless or esp_private bodies with no ESP-IDF or archive caller; the app is not made to call run_rftest_case.",
+ "schema": "c3-snowball-dispositions/1 (superseding record)",
+ "supersedes": "evidence/c3-snowball-05/dispositions.json and evidence/c3-snowball-08/libphy/dispositions.json (cert-test-only) for the 26 bodies below"
+}

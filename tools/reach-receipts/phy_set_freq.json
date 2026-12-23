@@ -1,0 +1,34 @@
+{
+ "schema": "c3-reach-receipt/1",
+ "ledger_key": "phy_set_freq",
+ "body": {
+  "archive": "libphy.a",
+  "archive_sha256": "65d3591af8d982c6497a6b083dafce8a10f7c7beb86dde9735cece4d0a69202f",
+  "member": "phy_rfpll.o",
+  "section": ".text.phy_set_freq",
+  "offset": 0
+ },
+ "observations": [
+  {
+   "method": "trace",
+   "image_sha256": "5bb02e2b47997dd3a8291504432e48c5d2a43a552692e54b00e3b8e9f15606d4",
+   "caller": "phy_2480m_opt",
+   "site": null,
+   "workload": "c3-cert-01/kconfig-cert-test-init-trace-20261223T170433",
+   "result": "pass",
+   "date": "2026-12-23",
+   "evidence": "evidence/c3-cert-01/kconfig-cert-test-init-trace-20261223T170433/coverage.json"
+  },
+  {
+   "method": "trace",
+   "image_sha256": "951cb27461e4f60c6d5b96bd772989bb07bf501f031a262dbdf98a0b11fee89b",
+   "caller": "phy_2480m_opt",
+   "site": null,
+   "workload": "c3-cert-01/kconfig-cert-test-rx-trace-20261223T172841",
+   "result": "pass",
+   "date": "2026-12-23",
+   "evidence": "evidence/c3-cert-01/kconfig-cert-test-rx-trace-20261223T172841/coverage.json"
+  }
+ ],
+ "observations_total": 2
+}
