@@ -108,7 +108,7 @@ if(C3_BLE_WORKLOAD)
                                $<$<BOOL:${C3_WAPI_LOCAL}>:C3_WAPI_LOCAL=1>
                                $<$<BOOL:${C3_PHY_LOCAL}>:C3_PHY_LOCAL=1>
                                $<$<BOOL:${C3_CERT_LOCAL}>:C3_CERT_LOCAL=1>)
-    foreach(step IN ITEMS rx tx ref)
+    foreach(step IN ITEMS cfg rx blerx tx ref)
         if(C3_CERT_LOCAL AND step IN_LIST C3_CERT_STEPS)
             string(TOUPPER "${step}" step_upper)
             target_compile_definitions(${COMPONENT_LIB} PRIVATE "C3_CERT_${step_upper}=1")

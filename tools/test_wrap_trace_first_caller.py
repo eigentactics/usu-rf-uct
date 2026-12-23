@@ -44,5 +44,25 @@ class FirstCallerTest(unittest.TestCase):
         self.assertEqual(lines[load + 3], "1:")
 
 
+class WeakReferenceTest(unittest.TestCase):
+    """--weak-refs-from (evidence/c3-cert-01): a name some object references only weakly is skipped."""
+
+    def test_weak_undefined_names_are_found(self):
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "a.obj").write_bytes(b"")
+            listing = "a.obj:\n         w esp_phy_getstopcmd\n         U phy_init\n"
+            run = mock.Mock(return_value=mock.Mock(stdout=listing))
+            with mock.patch.object(wrap_trace.subprocess, "run", run):
+                self.assertEqual(wrap_trace.weak_references(tmp), {"esp_phy_getstopcmd"})
+
+    def test_no_objects_is_an_error(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(SystemExit):
+                wrap_trace.weak_references(tmp)
+
+
 if __name__ == "__main__":
     unittest.main()
