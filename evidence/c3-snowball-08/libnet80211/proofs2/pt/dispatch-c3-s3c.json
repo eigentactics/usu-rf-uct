@@ -134,7 +134,7 @@
     "esp_wifi_vnd_roots_get+0x52",
     "esp_wifi_vnd_roots_set+0x52"
    ],
-   "provenance": "IPC messages: the writers are the 128 constant handler stores to msg+4 of ipc-census.txt (every poster of ieee80211_ioctl in the 17 archives). In-run: a handler observed at the dispatcher that no writer stored voids the table. ctx-fix: \"closed_words\": the words these writers store into (msg+4 of the IPC message) are registered words; code outside the model that can read an IPC message (ESP-IDF, the OS adapter, ROM ppTask/pp_post) never calls the word it reads there (proofs2/RULE-closed-words.md).",
+   "provenance": "IPC messages: the writers are the 128 constant handler stores to msg+4 of ipc-census.txt (every poster of ieee80211_ioctl in the 17 archives). In-run: a handler observed at the dispatcher that no writer stored voids the table. ctx-fix: \"closed_words\": the words these writers store into (msg+4 of the IPC message) are registered words; code outside the model that can read an IPC message (ESP-IDF, the OS adapter, ROM ppTask; pp_post is flash, inside the model; outside-archive posters libespnow/libsmartconfig only write msg+4) never calls the word it reads there (proofs2/RULE-closed-words.md).",
    "closed_words": true
   },
   {
@@ -156,7 +156,7 @@
    "registered": "g_pp_timer_info",
    "table": "g_pp_timer_info",
    "writers": [],
-   "provenance": "pp timer table: initial relocations only (fieldflow finds no store). ctx-fix \"closed\": .LANCHOR1/g_pp_timer_info is referenced only by pp_timer_do_process in the 17 pinned archives (no other relocation names it; no ESP-IDF source or C3 ROM linker script names it), where it is only a load base; so exact-offset non-function atoms are aliasing artefacts (REGALIAS lines). The former +0x90 entry was the OS-adapter free call, not a table call, and is dropped.",
+   "provenance": "pp timer table: initial relocations only (fieldflow finds no store). ctx-fix \"closed\": .LANCHOR1/g_pp_timer_info is referenced only by pp_timer_do_process in the 17 pinned archives (no other relocation names it; no ESP-IDF source or C3 ROM linker script names it), where it is only a load base; so exact-offset non-function atoms are aliasing artefacts (REGALIAS lines). The former +0x90 entry was the OS-adapter free call, not a table call, and is dropped. A GLOBAL symbol, so an application could name it with an extern; under the 2026-12-21 closed-world ruling that is out of domain. Expected REGALIAS sites (step 3c; review 99: artefacts of imprecise out-parameters of beacon-offset table functions): pm_beacon_offset_get_average+0x108, pm_beacon_offset_get_expect+0x1ea, +0x1ec, +0x1f0, +0x20c. A REGALIAS from any other site needs review.",
    "closed": true
   },
   {

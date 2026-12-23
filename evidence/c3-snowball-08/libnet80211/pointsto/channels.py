@@ -111,6 +111,7 @@ class Channels:
         #                        closure of their object, and stores into such a word of an escaped object, do not leak
         #                        the functions registered in this table (they still leak through any other word)
         s.REGCLOSED, s.REGCW, s.REGLOC, s.REGALIAS, s.CLOSEDSECS, s.REGCWHIT = set(), set(), {}, collections.defaultdict(set), {}, {}
+        s.DROPPED = collections.defaultdict(set)   # review 99
         s.NONW = {}   # ctx-fix: (object, offset) -> {id(fn)} stored there at sites that are not census writers
         dp = getattr(k, 'dispatch', None)
         if dp:
@@ -276,7 +277,21 @@ class Channels:
                 # a named table: the site's load is (by review, see the entry's provenance) a load from this table, so the
                 # writer census and the table's exact contents decide the targets; other functions in the loaded value
                 # come from the model's untracked-pointer or smear fallback and are replaced like X
-                if any(id(g) not in ids for g in out): other = True
+                drop = [g for g in out if id(g) not in ids]
+                if drop:
+                    other = True
+                    # review 99 (fail closed): a dropped function held at a known offset of some other global is the
+                    # content of a table the entry did not name; the site voids instead of losing that table's targets
+                    named = {s.table_key(c_) for c_ in cen}
+                    dids = {id(g) for g in drop}
+                    for gk, words in s.k.GM.items():
+                        if gk in named: continue
+                        hit = sorted({s.fn_of(x).name for w in words.values() for x in w if s.fn_of(x) is not None and id(s.fn_of(x)) in dids})
+                        if hit:
+                            s.DSTAT[site] = ('void', 'unnamed table %s holds %s' % (gk, hit[:5])); s.REGVOID.add(tab)
+                            for g in sorted((byid[i] for i in ids), key=lambda g: g.name): s.note_escape(frozenset({('G',) + next(k for k, f in s.FKEY.items() if f is g)}), 'registration-void')
+                            return None
+                    s.DROPPED[site] |= {g.name for g in drop}
                 out = [g for g in out if id(g) in ids]
             cen = sorted((byid[i] for i in ids), key=lambda g: g.name)
             extra = [g.name for g in out if g not in cen]
@@ -585,6 +600,7 @@ class Channels:
             for site, x in sorted(s.REGALIAS[t]): lines.append('REGALIAS\t%s\t%s\t%s' % (t, site, x))
         for (b, off), t in sorted(((k, '|'.join(sorted(v))) for k, v in s.REGLOC.items()), key=str):
             lines.append('REGWORD\t%s+%s\t%s\t%s' % (b, off, t, 'filtered %d times' % s.REGCWHIT.get((b, off), 0)))
+        for site in sorted(s.DROPPED): lines.append('DROPPED\t%s\t%s' % (site, ' '.join(sorted(s.DROPPED[site]))))
         for site in sorted(set(s.DISPATCH) - set(s.DSTAT)): lines.append('DISPATCH\t%s\tnot reached' % site)
         for site, c in sorted(s.GUARD.items()):
             hit = sorted(s.GHIT.get(site, ()))
