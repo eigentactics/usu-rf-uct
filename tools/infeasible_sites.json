@@ -5470,6 +5470,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x2c",
+        "argument": "Constant-args, review 84 class F: the site tests the unmodified argument (or its callee-saved copy); every entry is a direct call listed by callers.py over the 17 pinned archives (no REF/MID, not public, no ROM binding), every call site passes a constant (callconst.py), and each constant that reaches the site selects the in-domain arm (pathconst.py, sign-masked per review 94). Register facts only.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-constant-args.md; evidence/c3-snowball-08/small-sweep/callconst.out; evidence/c3-snowball-08/small-sweep/pathconst.out; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
       }
     ],
     "esp_mesh_print_rxQ_waiting": [
@@ -5686,6 +5696,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x6e",
+        "argument": "Guarded-args (review 78 method): the site tests the unmodified incoming a0 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a0 is non-NULL on every path by guardnn's must-analysis with the [P-abort-PMP] rule (review 70) and the guarded-value-plus-constant rule. The zero arm is never taken in domain. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
       }
     ],
     "esp_mesh_process_mcast": [
@@ -5778,6 +5798,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x66",
+        "argument": "Guarded-args (review 78 method): the site tests the unmodified incoming a0 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a0 is non-NULL on every path by guardnn's must-analysis with the [P-abort-PMP] rule (review 70) and the guarded-value-plus-constant rule. The zero arm is never taken in domain. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
       }
     ],
     "esp_mesh_process_options": [
@@ -10386,6 +10416,26 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x10a",
+        "argument": "Constant-args, review 84 class F: the site tests the unmodified argument (or its callee-saved copy); every entry is a direct call listed by callers.py over the 17 pinned archives (no REF/MID, not public, no ROM binding), every call site passes a constant (callconst.py), and each constant that reaches the site selects the in-domain arm (pathconst.py, sign-masked per review 94). Register facts only.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-constant-args.md; evidence/c3-snowball-08/small-sweep/callconst.out; evidence/c3-snowball-08/small-sweep/pathconst.out; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x114",
+        "argument": "Constant-args, class P (path lemma accepted by review 94): every entry is a direct call listed by callers.py over the 17 pinned archives (no REF/MID, not public, no ROM binding) and every call site passes a constant (callconst.py); a forward constant walk of the body per caller constant (pathconst.py, sound over-approximation: only branches with both operands known are pruned) reaches the site only on the in-domain arm or not at all. Register facts only.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-constant-args.md; evidence/c3-snowball-08/small-sweep/callconst.out; evidence/c3-snowball-08/small-sweep/pathconst.out; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
       }
     ],
     "mesh_nwk_check_layer": [
@@ -13046,6 +13096,26 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x62",
+        "argument": "Guarded-args (review 78 method): the site tests the unmodified incoming a0 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a0 is non-NULL on every path by guardnn's must-analysis with the [P-abort-PMP] rule (review 70) and the guarded-value-plus-constant rule. The zero arm is never taken in domain. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xb8",
+        "argument": "Guarded-args (review 78 method): the site tests the unmodified incoming a1 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a1 is non-NULL on every path by guardnn's must-analysis with the [P-abort-PMP] rule (review 70) and the guarded-value-plus-constant rule. The zero arm is never taken in domain. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
       }
     ],
     "mesh_process_mgmt_root_waive": [
@@ -13178,6 +13248,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xb8",
+        "argument": "Guarded-args (review 78 method): the site tests the unmodified incoming a1 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a1 is non-NULL on every path by guardnn's must-analysis with the [P-abort-PMP] rule (review 70) and the guarded-value-plus-constant rule. The zero arm is never taken in domain. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
       }
     ],
     "mesh_process_mgmt_routing_table": [
@@ -15838,6 +15918,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x15e",
+        "argument": "Constant-args, class P (path lemma accepted by review 94): every entry is a direct call listed by callers.py over the 17 pinned archives (no REF/MID, not public, no ROM binding) and every call site passes a constant (callconst.py); a forward constant walk of the body per caller constant (pathconst.py, sound over-approximation: only branches with both operands known are pruned) reaches the site only on the in-domain arm or not at all. Register facts only.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-constant-args.md; evidence/c3-snowball-08/small-sweep/callconst.out; evidence/c3-snowball-08/small-sweep/pathconst.out; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
       }
     ],
     "mesh_update_current_parent": [
@@ -16002,6 +16092,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xac",
+        "argument": "Constant-args, class P (path lemma accepted by review 94): every entry is a direct call listed by callers.py over the 17 pinned archives (no REF/MID, not public, no ROM binding) and every call site passes a constant (callconst.py); a forward constant walk of the body per caller constant (pathconst.py, sound over-approximation: only branches with both operands known are pruned) reaches the site only on the in-domain arm or not at all. Register facts only.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-constant-args.md; evidence/c3-snowball-08/small-sweep/callconst.out; evidence/c3-snowball-08/small-sweep/pathconst.out; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
       }
     ],
     "mesh_vote_root_candidate": [
@@ -16992,6 +17092,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-07, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer re-derived every call argument with backward slices from the call's argument register and its own controls."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1d4",
+        "argument": "Guarded-args (review 78 method): the site tests the unmodified incoming a1 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a1 is non-NULL on every path by guardnn's must-analysis with the [P-abort-PMP] rule (review 70) and the guarded-value-plus-constant rule. The zero arm is never taken in domain. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
       }
     ],
     "mesh_is_new_found_conflict_root": [
@@ -17074,6 +17184,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-08, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer re-derived every chain link independently (per-site chain logs) and checked argaddr_verify v2's controls. Untyped local anchors at offset 0 of a defined .bss section count as defined addresses (coordinator ruling 2026-12-18)."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x78",
+        "argument": "Constant-args, class P (path lemma accepted by review 94): every entry is a direct call listed by callers.py over the 17 pinned archives (no REF/MID, not public, no ROM binding) and every call site passes a constant (callconst.py); a forward constant walk of the body per caller constant (pathconst.py, sound over-approximation: only branches with both operands known are pruned) reaches the site only on the in-domain arm or not at all. Register facts only.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-constant-args.md; evidence/c3-snowball-08/small-sweep/callconst.out; evidence/c3-snowball-08/small-sweep/pathconst.out; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
       }
     ],
     "mesh_select_parent_try_rssi": [
@@ -23228,6 +23348,66 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1c",
+        "argument": "Guarded-args (review 78 method): the site tests the unmodified incoming a0 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a0 is non-NULL on every path by guardnn's must-analysis with the [P-abort-PMP] rule (review 70) and the guarded-value-plus-constant rule. The zero arm is never taken in domain. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xc2",
+        "argument": "Class B logging guard (review 02 argument, review 05 domain): every reaching definition of the tested register is a word load at +332 (_log_write) of a g_osi_funcs_p value (rd.py class B); that load is reached only after the explicit non-NULL test of g_osi_funcs_p, and after esp_wifi_init() with the default unmodified adapter _log_write is esp_log_write_wrapper and nothing writes it; g_osi_funcs_p's only writer is write-once.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-log-slot-B.md; evidence/c3-snowball-08/small-sweep/logslot-rd.tsv; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xfe",
+        "argument": "Class B logging guard (review 02 argument, review 05 domain): every reaching definition of the tested register is a word load at +332 (_log_write) of a g_osi_funcs_p value (rd.py class B); that load is reached only after the explicit non-NULL test of g_osi_funcs_p, and after esp_wifi_init() with the default unmodified adapter _log_write is esp_log_write_wrapper and nothing writes it; g_osi_funcs_p's only writer is write-once.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-log-slot-B.md; evidence/c3-snowball-08/small-sweep/logslot-rd.tsv; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x15c",
+        "argument": "Class B logging guard (review 02 argument, review 05 domain): every reaching definition of the tested register is a word load at +332 (_log_write) of a g_osi_funcs_p value (rd.py class B); that load is reached only after the explicit non-NULL test of g_osi_funcs_p, and after esp_wifi_init() with the default unmodified adapter _log_write is esp_log_write_wrapper and nothing writes it; g_osi_funcs_p's only writer is write-once.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-log-slot-B.md; evidence/c3-snowball-08/small-sweep/logslot-rd.tsv; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x24a",
+        "argument": "Class B logging guard (review 02 argument, review 05 domain): every reaching definition of the tested register is a word load at +332 (_log_write) of a g_osi_funcs_p value (rd.py class B); that load is reached only after the explicit non-NULL test of g_osi_funcs_p, and after esp_wifi_init() with the default unmodified adapter _log_write is esp_log_write_wrapper and nothing writes it; g_osi_funcs_p's only writer is write-once.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-log-slot-B.md; evidence/c3-snowball-08/small-sweep/logslot-rd.tsv; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x2ca",
+        "argument": "Class B logging guard (review 02 argument, review 05 domain): every reaching definition of the tested register is a word load at +332 (_log_write) of a g_osi_funcs_p value (rd.py class B); that load is reached only after the explicit non-NULL test of g_osi_funcs_p, and after esp_wifi_init() with the default unmodified adapter _log_write is esp_log_write_wrapper and nothing writes it; g_osi_funcs_p's only writer is write-once.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-log-slot-B.md; evidence/c3-snowball-08/small-sweep/logslot-rd.tsv; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
       }
     ],
     "esp_mesh_best_effort_tx": [
@@ -23270,6 +23450,36 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x8e",
+        "argument": "Guarded-args (review 78 method): the site tests the unmodified incoming a0 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a0 is non-NULL on every path by guardnn's must-analysis with the [P-abort-PMP] rule (review 70) and the guarded-value-plus-constant rule. The zero arm is never taken in domain. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x48",
+        "argument": "Class B logging guard (review 02 argument, review 05 domain): every reaching definition of the tested register is a word load at +332 (_log_write) of a g_osi_funcs_p value (rd.py class B); that load is reached only after the explicit non-NULL test of g_osi_funcs_p, and after esp_wifi_init() with the default unmodified adapter _log_write is esp_log_write_wrapper and nothing writes it; g_osi_funcs_p's only writer is write-once.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-log-slot-B.md; evidence/c3-snowball-08/small-sweep/logslot-rd.tsv; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x10e",
+        "argument": "Class B logging guard (review 02 argument, review 05 domain): every reaching definition of the tested register is a word load at +332 (_log_write) of a g_osi_funcs_p value (rd.py class B); that load is reached only after the explicit non-NULL test of g_osi_funcs_p, and after esp_wifi_init() with the default unmodified adapter _log_write is esp_log_write_wrapper and nothing writes it; g_osi_funcs_p's only writer is write-once.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-log-slot-B.md; evidence/c3-snowball-08/small-sweep/logslot-rd.tsv; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
       }
     ],
     "scan_result_print": [
@@ -23292,6 +23502,56 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xe",
+        "argument": "Guarded-args (review 78 method): the site tests the unmodified incoming a1 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a1 is non-NULL on every path by guardnn's must-analysis with the [P-abort-PMP] rule (review 70) and the guarded-value-plus-constant rule. The zero arm is never taken in domain. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xd8",
+        "argument": "Constant-args, review 84 class F: the site tests the unmodified argument (or its callee-saved copy); every entry is a direct call listed by callers.py over the 17 pinned archives (no REF/MID, not public, no ROM binding), every call site passes a constant (callconst.py), and each constant that reaches the site selects the in-domain arm (pathconst.py, sign-masked per review 94). Register facts only.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-constant-args.md; evidence/c3-snowball-08/small-sweep/callconst.out; evidence/c3-snowball-08/small-sweep/pathconst.out; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x196",
+        "argument": "Constant-args, review 84 class F: the site tests the unmodified argument (or its callee-saved copy); every entry is a direct call listed by callers.py over the 17 pinned archives (no REF/MID, not public, no ROM binding), every call site passes a constant (callconst.py), and each constant that reaches the site selects the in-domain arm (pathconst.py, sign-masked per review 94). Register facts only.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-constant-args.md; evidence/c3-snowball-08/small-sweep/callconst.out; evidence/c3-snowball-08/small-sweep/pathconst.out; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x1a0",
+        "argument": "Site unreachable (both arms), class P (review 94): both call sites (esp_mesh_scan_done) pass a0 = 0 and the site is reached only after the a0-copy zero test at 0x196 falls through (a0 != 0); the per-constant walk (pathconst.py/broadconst.py) never reaches it under a0 = 0, and no in-domain case does. Register facts only.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-constant-args.md; evidence/c3-snowball-08/small-sweep/broadconst.out; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xa2",
+        "argument": "Class B logging guard (review 02 argument, review 05 domain): every reaching definition of the tested register is a word load at +332 (_log_write) of a g_osi_funcs_p value (rd.py class B); that load is reached only after the explicit non-NULL test of g_osi_funcs_p, and after esp_wifi_init() with the default unmodified adapter _log_write is esp_log_write_wrapper and nothing writes it; g_osi_funcs_p's only writer is write-once.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-log-slot-B.md; evidence/c3-snowball-08/small-sweep/logslot-rd.tsv; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
       }
     ],
     "mesh_select_parent": [
@@ -23304,6 +23564,36 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x16",
+        "argument": "Guarded-args (review 78 method): the site tests the unmodified incoming a0 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a0 is non-NULL on every path by guardnn's must-analysis with the [P-abort-PMP] rule (review 70) and the guarded-value-plus-constant rule. The zero arm is never taken in domain. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x68",
+        "argument": "Guarded-args (review 78 method): the site tests the unmodified incoming a1 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a1 is non-NULL on every path by guardnn's must-analysis with the [P-abort-PMP] rule (review 70) and the guarded-value-plus-constant rule. The zero arm is never taken in domain. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x16c",
+        "argument": "Class B logging guard (review 02 argument, review 05 domain): every reaching definition of the tested register is a word load at +332 (_log_write) of a g_osi_funcs_p value (rd.py class B); that load is reached only after the explicit non-NULL test of g_osi_funcs_p, and after esp_wifi_init() with the default unmodified adapter _log_write is esp_log_write_wrapper and nothing writes it; g_osi_funcs_p's only writer is write-once.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-log-slot-B.md; evidence/c3-snowball-08/small-sweep/logslot-rd.tsv; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
       }
     ],
     "stop_tx_tone": [
@@ -24076,6 +24366,110 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-91, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 91 (evidence/c3-snowball-08/libbtdm_app/sweep/REVIEW-91.md) re-derived the caller sets: relocation scan of all 17 archives (7 direct calls to the four flash-only bodies, 6 funcs-table words for the six ROM-bound ones, nothing elsewhere), full-CFG forward analysis of every slot read in flash and ROM rev3/rev101 (counts equal the proof's 50 call-site/register pairs), installer and escape checks, and an independent syntactic cross-check; the reaching definitions at every pair re-derived (41 caller stack slots, 3 flash symbols the always-linked esp32c3.rom.ld assigns, 6 ROM DRAM constants; none open); body side re-checked by its own forward analysis. Mutation control: a caller passing a loaded byte instead of a stack address, caught by the reviewer's tool and by addr_args.py. Sound. Scope: BT domain of 2026-12-21, override-image caller domain."
+      }
+    ],
+    "esp_mesh_ap_list_update_invalid": [
+      {
+        "archive": "libmesh.a",
+        "site": "0x12",
+        "argument": "Guarded-args (review 78 method): the site tests the unmodified incoming a1 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a1 is non-NULL on every path by guardnn's must-analysis with the [P-abort-PMP] rule (review 70) and the guarded-value-plus-constant rule. The zero arm is never taken in domain. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      }
+    ],
+    "ieee80211_init_mesh_assoc_ie": [
+      {
+        "archive": "libmesh.a",
+        "site": "0xc",
+        "argument": "Guarded-args (review 78 method): the site tests the unmodified incoming a1 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a1 is non-NULL on every path by guardnn's must-analysis with the [P-abort-PMP] rule (review 70) and the guarded-value-plus-constant rule. The zero arm is never taken in domain. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xa",
+        "argument": "Guarded-args (review 78 method): the site tests the unmodified incoming a0 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a0 is non-NULL on every path by guardnn's must-analysis with the [P-abort-PMP] rule (review 70) and the guarded-value-plus-constant rule. The zero arm is never taken in domain. Register facts only; independent of concurrency, callbacks and memory contents. Added under coordinator ruling F2 (review 94): the NULL arm was witnessed only by mesh_null_args.py cases, now labelled beyond domain by the w5x_msg_fields.json nonnull rule.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      }
+    ],
+    "mesh_coding_ie_key": [
+      {
+        "archive": "libmesh.a",
+        "site": "0x8",
+        "argument": "Guarded-args (review 78 method): the site tests the unmodified incoming a1 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a1 is non-NULL on every path by guardnn's must-analysis with the [P-abort-PMP] rule (review 70) and the guarded-value-plus-constant rule. The zero arm is never taken in domain. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x6",
+        "argument": "Guarded-args (review 78 method): the site tests the unmodified incoming a0 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a0 is non-NULL on every path by guardnn's must-analysis with the [P-abort-PMP] rule (review 70) and the guarded-value-plus-constant rule. The zero arm is never taken in domain. Register facts only; independent of concurrency, callbacks and memory contents. Added under coordinator ruling F2 (review 94): the NULL arm was witnessed only by mesh_null_args.py cases, now labelled beyond domain by the w5x_msg_fields.json nonnull rule.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      }
+    ],
+    "_mesh_check_window_close_expire": [
+      {
+        "archive": "libmesh.a",
+        "site": "0x2",
+        "argument": "Constant-args, review 84 class F: the site tests the unmodified argument (or its callee-saved copy); every entry is a direct call listed by callers.py over the 17 pinned archives (no REF/MID, not public, no ROM binding), every call site passes a constant (callconst.py), and each constant that reaches the site selects the in-domain arm (pathconst.py, sign-masked per review 94). Register facts only.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-constant-args.md; evidence/c3-snowball-08/small-sweep/callconst.out; evidence/c3-snowball-08/small-sweep/pathconst.out; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      }
+    ],
+    "_mesh_roots_process_conflict_table": [
+      {
+        "archive": "libmesh.a",
+        "site": "0x6a",
+        "argument": "Constant-args, class P (path lemma accepted by review 94): every entry is a direct call listed by callers.py over the 17 pinned archives (no REF/MID, not public, no ROM binding) and every call site passes a constant (callconst.py); a forward constant walk of the body per caller constant (pathconst.py, sound over-approximation: only branches with both operands known are pruned) reaches the site only on the in-domain arm or not at all. Register facts only.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-constant-args.md; evidence/c3-snowball-08/small-sweep/callconst.out; evidence/c3-snowball-08/small-sweep/pathconst.out; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      }
+    ],
+    "esp_mesh_send_root_switch": [
+      {
+        "archive": "libmesh.a",
+        "site": "0x7c",
+        "argument": "Constant-args, class P (path lemma accepted by review 94): every entry is a direct call listed by callers.py over the 17 pinned archives (no REF/MID, not public, no ROM binding) and every call site passes a constant (callconst.py); a forward constant walk of the body per caller constant (pathconst.py, sound over-approximation: only branches with both operands known are pruned) reaches the site only on the in-domain arm or not at all. Register facts only.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-constant-args.md; evidence/c3-snowball-08/small-sweep/callconst.out; evidence/c3-snowball-08/small-sweep/pathconst.out; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      }
+    ],
+    "mesh_nwk_process_child_event": [
+      {
+        "archive": "libmesh.a",
+        "site": "0x1a",
+        "argument": "Constant-args, class P (path lemma accepted by review 94): every entry is a direct call listed by callers.py over the 17 pinned archives (no REF/MID, not public, no ROM binding) and every call site passes a constant (callconst.py); a forward constant walk of the body per caller constant (pathconst.py, sound over-approximation: only branches with both operands known are pruned) reaches the site only on the in-domain arm or not at all. Register facts only.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-constant-args.md; evidence/c3-snowball-08/small-sweep/callconst.out; evidence/c3-snowball-08/small-sweep/pathconst.out; evidence/c3-snowball-08/small-sweep/REVIEW-94.md",
+        "author": "claude/small-sweep",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
       }
     ]
   }

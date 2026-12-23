@@ -170,6 +170,20 @@
     ],
     "why": "MIE_CHANGE payload byte 19 is a seqz flag (esp_mesh_monitor_parent_ie) or 0 (_mesh_set_flag_roots_found) (PROOF-mesh_nwk_process_ie_change-senders.md)"
    }
+  ],
+  "mesh_coding_ie_key": [
+   {
+    "arg": 0,
+    "nonnull": true,
+    "why": "a0 NULL: both callers (esp_mesh_encrypt_vnd_ie, esp_mesh_decrypt_vnd_ie +0x52) pass their a3, which they test non-zero at +0x16 and leave unchanged (evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md, site 0x6; approved by infeasible-review 94, coordinator ruling F2 2026-12-22)"
+   }
+  ],
+  "ieee80211_init_mesh_assoc_ie": [
+   {
+    "arg": 0,
+    "nonnull": true,
+    "why": "a0 NULL: the only caller, libnet80211 ieee80211_mesh_quick_init +0xb4, passes its allocation result + 2, tested non-NULL at +0x6e and used as the memset target (evidence/c3-snowball-08/small-sweep/PROOF-guarded-args.md, site 0xa; approved by infeasible-review 94, coordinator ruling F2 2026-12-22)"
+   }
   ]
  }
 }

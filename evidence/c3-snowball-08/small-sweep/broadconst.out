@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
+# SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
+# small-sweep: broadconst.py: analysis-debt sites fixed by caller constants (body, site, reg, constants, arms, in-domain arms, letter)
+_mesh_roots_process_conflict_table	0x6a	a0	[2, 3]	['0x6e']	['0x6e']	b
+esp_mesh_ap_list_find_invalid	0x78	a0	[1, 2, 3]	['0x7c']	['0x7c']	b
+mesh_nwk_check_conflict_roots	0x114	a0	[28, 29, 30]	['0x118']	['0x118']	b
+mesh_nwk_process_child_event	0x1a	a0	[3, 15, 16]	['0x1e']	['0x1e']	b
+mesh_tx_tid_stop	0x15e	a0	[0, 1]	['0x162']	['0x162']	b
+mesh_update_route_table	0xac	a1	[0, 1, 2]	['0x276']	['0x276']	b
+scan_result_print	0x1a0	a0	[0]	site unreached	[]	b
+# hits: 7
