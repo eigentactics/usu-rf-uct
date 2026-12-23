@@ -113,6 +113,7 @@ RETREGS = ('a0', 'a1')   # the registers a return may carry the pointer in
 TOP = 'TOP'
 # OS-adapter slots (osi_arity.py names) that neither keep, write through nor free a pointer argument: a frame address
 # handed to one is not used beyond the call (console text is outside the model: pt-arity ruling 2026-12-21)
+QSEND = {'_queue_send', '_queue_send_from_isr', '_queue_send_to_back', '_queue_send_to_front'}   # pt-getie --queue-items
 OSI_QUIET = {'_mutex_lock', '_mutex_unlock', '_semphr_give', '_semphr_take', '_log_write', '_log_writev',
              '_task_delay', '_task_ms_to_tick', '_queue_msg_waiting', '_ints_on', '_ints_off', '_wifi_int_restore',
              '_wifi_int_disable', '_esp_timer_get_time', '_log_timestamp', '_random', '_rand', '_get_free_heap_size'}
@@ -139,7 +140,7 @@ class Summaries:
 
     def __init__(s, funcs, resolve, symadd, ext=None, copy=(), zero=(), charw=(), noesc=(), log=None,
                  track=False, seeds=None, subword_scalar=False, event_copy=False, ind_arity=None, a1_forced=None,
-                 quiet_frame=False, copy_bounds=None):
+                 quiet_frame=False, copy_bounds=None, queue_items=None):
         s.funcs, s.resolve, s.symadd, s.ext, s.log, s.track = funcs, resolve, symadd, ext, log, track
         # pt-getie --a1-live: A1[id(f)] says whether a1 may be read after f returns (by a direct caller, per that call
         # site's liveness, or through a tail call, per the tail-caller's A1). Functions in a1_forced (entered from
@@ -153,6 +154,7 @@ class Summaries:
         # pt-getie --su-copy-bounds: reviewed copy lengths ({(function name, address): max bytes}) for copy-kind
         # externals whose length the summary cannot see (e.g. strcpy of constant strings)
         s.copy_bounds = copy_bounds or {}; s.cb_used = set()
+        s.queue_items = queue_items or {}   # pt-getie --queue-items: {(function name, address): entry}
         s.event_copy = event_copy   # pt-stack --osi-event-copy: _event_post reads [data, data + size), keeps nothing of it
         s.ind_arity = ind_arity or {}   # pt-stack --ind-arity: {(function name, address): number of argument registers}
         s.sets = (set(copy), set(zero), set(charw), set(noesc))
@@ -634,7 +636,26 @@ def _analyse(f, ctx):
                     # the adapter receives only the slot's declared arguments (osi_arity.py; variadic or unknown: 8)
                     rets = (E, E)
                     evc = ctx.event_copy and r_[2] == frozenset({'_event_post'}) and r_[1] == 5
+                    qe_ = ctx.queue_items.get((f.name, a)) if r_[2] <= QSEND else None
                     for r in ARGS[:r_[1]]:
+                        if qe_ is not None and r == ARGS[qe_['item_arg']]:
+                            # pt-getie --queue-items: the queue copies `size` bytes of the item: own-frame slots there hand
+                            # their parameter values to the receiver (kept); a parameter pointer as the item is read
+                            for x in v(r):
+                                if x[0] == 'SP' and x[1] is not None:
+                                    for k_ in [k for k in S if x[1] - 3 <= k < x[1] + qe_['size']]:
+                                        for i in params(S[k_]): retain(i, 'queued at ' + site)
+                                        # review 100: an own-frame address inside the item reaches the receiver: the frame leaks
+                                        if hassp(S[k_]): leak[0] = leak[0] or ('own-frame-queued at ' + site)
+                                elif x[0] == 'SP': leak[0] = leak[0] or ('own-frame-osi at ' + site)
+                            access(v(r), 'reads', 0, qe_['size'], 'queued at ' + site)
+                            continue
+                        if qe_ is not None and r in {ARGS[j_] for j_ in qe_.get('out_args', [])}:
+                            # an out word the adapter writes a scalar into
+                            for x in v(r):
+                                if x[0] == 'SP' and x[1] is None: leak[0] = leak[0] or ('own-frame-osi at ' + site)
+                            access(v(r), 'writes', 0, 4, 'queue out at ' + site)
+                            continue
                         if hassp(v(r)) and not (ctx.quiet_frame and r_[2] <= OSI_QUIET): leak[0] = leak[0] or ('own-frame-osi at ' + site)
                         if evc and r == 'a2':
                             # esp_event_post copies `size` (a3) bytes of data and keeps no pointer to it

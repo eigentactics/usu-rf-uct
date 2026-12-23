@@ -632,9 +632,19 @@ node escape.
   because a masked byte is still that byte.
 
 **Soundness.** The guard exists so that byte-wise copies of pointers (copy loops, `lbu`/`sb` pairs) are not missed.
-A byte plus a non-zero constant cannot be one byte of such a copy: the stored byte differs from the source byte. A
-pointer could only be reassembled from such bytes by deliberate byte-wise pointer arithmetic, and the guard's
-reassembly rule (shifted parts recombined with `slli`/`or`) still applies to any value that reaches it.
+A loaded byte plus a constant that is not a multiple of 256 is a different byte, so storing it does not copy the
+source byte. After review 95 (N1), the rule fires only when `imm % 256 != 0`, which also covers `sb`; for `sh`, a
+multiple of 256 changes the halfword, so this is conservative.
+
+**Domain limit (stated).** A chain of `addi`s whose constants sum to a multiple of 2^(8·width), such as `addi 1;
+addi -1`, is a net copy the rule does not see. Review 95 screened C3 flash and ROM and found no such load → `addi`* →
+store chain; compilers do not emit one. Control R95 CASE 2 documents this limit.
+
+**Reassembly is not covered by this guard (review 95, N2).** A pointer reassembled from byte loads with `slli`/`or`
+was already X in ptsto's main loop before this change, because `slli` and `or` drop the tag. The `slli`/`or`
+reassembly guard exists only in stackuse's `--stack-subword-scalar`, and `SHIFTPTR` only catches right shifts of
+possible pointers. This is a pre-existing gap, not introduced here. Review 95 found about 40 flash functions with
+4-byte `lbu`+`slli 24` reassembly; by eye all are frame fields, but that is a separate audit.
 
 **Controls** (`c_blarith.S`):
 
@@ -646,7 +656,20 @@ reassembly rule (shifted parts recombined with `slli`/`or`) still applies to any
   - CASE 4: an `addi` into another register while the original loaded byte is stored.
 
 Mutants: `blarith-off`, and `blarith-source-cleared` (the tag dropped from the source register instead of the
-result). `controls-retm.sh` totals: 114 checks and 45 mutants, all caught.
+result).
+
+**Review 95: approved** (non-blocking notes N1–N5 applied):
+
+- Its controls (`c_r95.S`) are added. These still escape:
+  - CASE 1: half a pointer copied after an `addi` on the other half;
+  - CASE 3: a byte-copy loop with `addi` only on the pointer registers;
+  - CASE 4: a join of the tagged and the added value.
+- CASE 2 is the documented limit, so it is checked as *not* escaping.
+- Equivalent mutants, listed and not run:
+  - `anyimm` (drop the `!= 0` test): objdump prints `addi rd,rs,0` as `mv`, so this transfer never sees 0;
+  - `mod256` (the N1 guard itself): no control has a multiple-of-256 constant.
+
+`controls-retm.sh` totals are given under Follow-up 7.
 
 **C3 pass 1** (Follow-up 5 configuration, with pt-maclist's wpa_funcs slots 0 and 12 in a local table copy):
 
@@ -655,6 +678,122 @@ result). `controls-retm.sh` totals: 114 checks and 45 mutants, all caught.
 | Follow-up 5 | 202 / 200 / 204 | 18 / 22 | 24/23/20 | first escape `offchan_txop_start+0x370` |
 | `+ --bl-arith-clears` | **7 / 5 / 9** | 18 / 22 | 24/23/20 | **neither escapes in pass 1** |
 
-`g_ic` does not escape in pass 1 either. Pass 1 is a lower bound. A two-pass run was started; see the handover
-report for its state.
+`g_ic` does not escape in pass 1 either. Pass 1 is a lower bound.
+
+**Pass 2 (review 95, N5: the 7 / 5 / 9 figures are pass-1 lower bounds only).** Run on the large build host in 29m51s, with `--max-passes 2`. The data were main's step-17 `ind_arity.json`
+(dbf2be94), pt-maclist's `cb_tables.json` (61c331b7: wpa_funcs slots 0/12/28/48/60/88, wpa2_funcs, wps_funcs) plus
+`--gfield g_ic:440:4`, and every pt-getie option:
+
+| Pass | vap+312 / vap+324 / node+0 | g_ic+16 / +436 / +440 | eb +4/+64/+76 | ESC | first escapes |
+|---|---|---|---|---|---|
+| 1 | 7 / 5 / 9 | 18 / 22 / 22 | 24/23/20 | 21 | vap, node and g_ic: none |
+| 2 | 1271 / 1276 / 1417 | 979 / 982 / 982 | 1426/1425/1422 | 188 | vap and node at `esp_wifi_get_negotiated_channel_local+0x9a`, g_ic at `hostap_input+0x14c` (both field-of-escaped) |
+
+Two sites restore the escapes in pass 2. Review 95's own three-pass runs show the same picture, with or without
+`--bl-arith-clears`.
+
+1. **`rcUpdateTxDoneAmpdu2+0x104`.** Its indirect call is still unresolved in these runs and escapes `g_ic`,
+   `g_cnxMgr` and `gScanStruct` (review 95's runs). In this run that call's step-17 `ind_arity` entry was used,
+   and g_ic first escaped at `hostap_input+0x14c` instead.
+2. **`pp_post+0x7e`** (`stack-escape`). pp_post builds the message it posts on its own
+frame and hands the frame address to the OS-adapter queue-send slot. Under `--fnptr` that slot keeps its pointer
+argument (`OSI_RETAIN`), so the whole frame escapes. The frame holds every API's IPC message object, and those
+carry vap, node and g_ic. Pass-1 global escapes also feed the global-content cascade: `g_pm` through a timer
+callback, and the tx/rx callback registrations. Follow-up 7 models the queue send.
+
+### Follow-up 7: reviewed queue sends (`--queue-items`, pp_post+0x7e)
+
+Review status: not reviewed yet.
+
+**The site.** `pp_post` builds an 8-byte message on its own frame: the signal at sp+8 and the parameter at sp+12. It
+zeroes the woken flag at sp+4 and calls OS-adapter slot 104 (`_queue_send_from_isr`) with:
+
+- a0 = `xphyQueue`;
+- a1 = sp+8, the item;
+- a2 = sp+4, the flag.
+
+Under `--fnptr` every queue-send slot is in `OSI_RETAIN`, so the frame address counted as kept and the whole frame
+escaped (`stack-escape`). In pass 2 this is what brings every API's IPC message object, and with them vap, node and
+g_ic, into ESC (Follow-up 6).
+
+**What the send does.**
+
+- `xphyQueue` is stored only at `pp_create_task+0xc6` (relocation scan of libpp and libnet80211; a ROM data name,
+  under the accepted flash-twin assumption). The handle stored there is the queue that `pp_create_task+0x8a..0x98`
+  creates through slot 376 (`_wifi_create_queue`, `queue_len` 200, `item_size` 8).
+- ESP-IDF v6.1.1: `wifi_create_queue` (esp32c3/esp_adapter.c:83) calls `xQueueCreate(queue_len, item_size)`.
+  `queue_send_from_isr_wrapper` (:220) calls `xQueueSendFromISR(queue, item, hptw)`, which copies 8 bytes of
+  `*item` into the queue, keeps no pointer to `item`, and writes a `BaseType_t` through `hptw`.
+
+**The rule.** `--queue-items FILE` (queue-items/1; C3 file [queue_items.json](queue_items.json)) lists reviewed
+queue-send call sites, each with the item size, the item argument and any out arguments. At a listed site whose
+target slots are all queue sends:
+
+- **The item:** only the contents of the frame words overlapping `[item, item + size)` escape (`osi-queue-copy`),
+  and the frame itself does not escape. A heap or global item escapes its contents.
+- **Out arguments:** they receive a scalar word, and are not kept.
+- **Other arguments** (the handle) escape as before.
+
+The stack summaries (stackuse.py) apply the same rule:
+
+- the parameters spilled into the item's slots count as kept, because they reach the receiving task;
+- an item that is a parameter pointer is read for `size` bytes;
+- an out argument is written for 4 bytes;
+- the frame does not leak.
+
+Each run prints a `QUEUEITEMS` line per entry, marked used or unused.
+
+**Controls** (`c_queue.S`):
+
+- CASE 1: `qpost`, the pp_post shape with `_queue_send_from_isr`. g_in, inside the item, escapes as
+  `osi-queue-copy`; g_out, spilled outside the item, does not. Without the option both escape (`stack-escape`).
+- CASE 2: `_queue_send_to_front` at the same site behaves the same way.
+- These still escape:
+  - a 16-byte entry, which covers g_out;
+  - an entry naming the wrong address (reported `unused`);
+  - CASE 3, a non-send slot at the listed site.
+
+Mutants: `queue-off`, `queue-size-ignored` and `queue-any-slot`.
+
+**Review 100 (CHANGES, applied).** Three changes.
+
+1. **A second send was unlisted.** `pp_post` also sends the same 8-byte item on the same queue at `+0x10a`. That is
+   the task-context path for signals up to 17: slot 100 `_queue_send`, where a2 is a tick count, a scalar. ESP-IDF's
+   `queue_send_wrapper` (esp_adapter.c:211) calls `xQueueSend`, which copies too. It is now listed in
+   [queue_items.json](queue_items.json).
+   - **Correction.** In the pass-1 and pass-2 runs reported earlier, only `+0x7e` was listed, so the frame *still
+     escaped at `+0x10a`*. The earlier reading "the frame no longer escapes, the 212 lines now carry
+     `osi-queue-copy`" was wrong: that was only first-reason attribution, and the unchanged ESC 188 does not show the
+     frame escape gone. Those figures are withdrawn as evidence for this rule.
+   - **Not re-run.** Pass 1 and pass 2 must be re-run with both sites listed.
+   - **Earlier runs, for the record:** pass 1 was 7 / 5 / 9 and `QUEUEITEMS pp_post+0x7e used`. Pass 2 was
+     1271 / 1276 / 1417, g_ic+16 979, ESC 188, with vap and node first escaping at
+     `esp_wifi_get_negotiated_channel_local+0x9a` and g_ic at `hostap_input+0x14c`.
+2. **An own-frame address inside the item** now makes the frame escape (`stack-escape`) in ptsto, and leak in the
+   stack summaries. Before, a frame address stored in the item reached the receiver without the frame escaping.
+   With a task-context send the higher-priority receiver runs before the send returns, so this is a live-frame
+   access. Control `c_qframe.S` (review 100) covers it. `pp_post`'s item words are a scalar signal and a parameter,
+   so this was not reachable there.
+   - **Open, pre-existing.** `--osi-event-copy` has the same hole for a frame address inside `_event_post` data:
+     review 100's `c_evframe.S` escapes without the option and not with it. It is recorded here as an open item
+     against that rule, which is the precedent for this one. It is not fixed in this lane.
+3. **Stack-summary controls added:**
+   - `c_qparam.S`: the caller's frame is the queued parameter, spilled into the item;
+   - `c_qparam3.S`: the item is the parameter pointer itself;
+   - `c_qmore.S` CASE 1: an item at an unknown own-frame offset;
+   - `c_qmore.S` CASE 2: a pointer in the out slot, which survives because the adapter's write is conditional (a weak
+     update);
+   - `c_qmore.S` CASE 3: a frame address in the item of a callee.
+
+   Review 100's three surviving mutants are killed, and so is the new check:
+   - `r100-su-queue-no-retain`;
+   - `r100-su-queue-no-leak-unknown`;
+   - `r100-pt-out-as-scalar`;
+   - `queue-frame-in-item-off`.
+
+   A stack-summary-only variant of the frame-in-item check is equivalent here: ptsto's frame escape already carries
+   the caller pointer. It is not listed.
+
+**Controls.** `controls-retm.sh` totals, including review 95's (Follow-up 6) and review 100's controls: 138 checks
+and 54 mutants, all caught.
 
