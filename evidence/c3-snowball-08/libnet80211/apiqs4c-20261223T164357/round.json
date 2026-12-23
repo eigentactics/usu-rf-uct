@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs4c",
+ "image": {
+  "bin_sha256": "458bbbc010abae970313adfa0c911b0b4d5430b792e5a0df187ef97e4fcbc143",
+  "elf_sha256": "247c5034f2fc046524188ba1ab654de6cb14b5602f4a7edb31ce7d21555fcbd6"
+ },
+ "conditions": "two of our own C3 boards and our own hostapd AP (wpa2-plain, channel 1, the bench card at its floor) as the mesh router; both nodes disallow root conflicts (esp_mesh_allow_root_conflicts(false), read back 0 on both); the peer is self-organised and root first; 45 s later the measured board starts as a designated root on the same mesh ID and router; 150 s with mesh events logged; both boards stayed root (total nodes 1 each), neither posted MESH_EVENT_ROOT_ASKED_YIELD or MESH_EVENT_ROOT_FIXED; TX capped at 10 dBm and read back on both boards; per-round random mesh ID and router credentials, deleted with the builds and build logs; nothing foreign logged; both boards' images read back before the first flash and written back and read back afterwards (hash equal)",
+ "result": "attempt: no candidate entered",
+ "outcome": {
+  "retail": "passed",
+  "source": "passed"
+ }
+}

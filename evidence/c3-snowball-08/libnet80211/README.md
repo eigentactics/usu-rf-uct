@@ -1754,3 +1754,38 @@ the passing case, five fail-closed variants and the real tree.
 `ieee80211_is_action_category_robust` (`ieee80211_hostap.o`) from candidate to whole. The receipt has two
 coverage observations, both with caller `recv_action`: round apiz8 and the libpp round pq2. No board run was
 needed.
+
+## Board rounds apiqs4c and apiqs4d (QUEUE-2 S4 B redo): attempts (2026-12-23)
+
+**Why apiqs4b could not work.** Every libmesh path that leads to `esp_wifi_vnd_roots_set` is gated on root
+conflicts being disallowed (`esp_mesh_is_root_conflicts_allowed()` returning 0):
+- `mesh_parent_check_root_conflict`;
+- the conflict-element parsing in `esp_mesh_parse_beacon`;
+- `esp_mesh_get_vnd_roots_len`.
+
+The default allows conflicts: `g_mesh_root_conflicts_allowed` is initialised to 1. Round apiqs4b's peer also
+called `esp_mesh_allow_root_conflicts(true)` explicitly. The callers of `esp_wifi_vnd_roots_set` are:
+- `mesh_nwk_add_conflict_roots`, from nwk events 27 and 28;
+- `mesh_send_roots_gone`, `mesh_send_roots_fixed` and `mesh_send_roots_stop`, from
+  `mesh_nwk_check_conflict_roots` (events 27–30) and from `mesh_nwk_task_main` event 26. Event 26 sends the
+  roots-fixed message unconditionally when byte 6 of the event is not 1. The root-yield handlers post it with 2.
+
+**The rounds.** Both use probe scenarios `qs4c`/`qs4d` (probe.c) and wifi-peer `C3_PEER_MESH_NOCONFLICT`. Both
+nodes call `esp_mesh_allow_root_conflicts(false)` before `esp_mesh_start`, and both read the setting back as 0.
+Otherwise the set-up is as in apiqs4b:
+- the peer is self-organised and root first, connected to our hostapd router (wpa2-plain, channel 1);
+- 45 s later the measured board starts as a designated root on the same mesh ID;
+- the run lasts 150 s.
+
+`qs4d` adds a passive scan of channel 1 by the measured root every 30 s. Every scan returned 0. In both rounds,
+in retail and source:
+- both nodes stayed root (one node each);
+- neither posted `MESH_EVENT_ROOT_ASKED_YIELD` or `MESH_EVENT_ROOT_FIXED`;
+- no candidate was entered.
+
+TX was 10 dBm, read back on both boards. Both boards were restored and read back. Evidence:
+`apiqs4c-20261223T164357/` and `apiqs4d-20261223T165709/`.
+
+`esp_wifi_vnd_roots_set` and `wifi_mesh_roots_ie_set_progress` stay candidates. Every conflict path above also
+needs another root's roots or conflict element in a beacon that `esp_mesh_parse_beacon` reads, and two lone roots
+never produced one.
