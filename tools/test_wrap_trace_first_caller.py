@@ -54,7 +54,9 @@ class WeakReferenceTest(unittest.TestCase):
             (Path(tmp) / "a.obj").write_bytes(b"")
             listing = "a.obj:\n         w esp_phy_getstopcmd\n         U phy_init\n"
             run = mock.Mock(return_value=mock.Mock(stdout=listing))
-            with mock.patch.object(wrap_trace.subprocess, "run", run):
+            # NM is the ESP-IDF toolchain's nm, absent on CI runners (no ESP-IDF); the run is mocked anyway.
+            with mock.patch.object(wrap_trace.subprocess, "run", run), \
+                    mock.patch.object(wrap_trace, "NM", [Path("riscv32-esp-elf-nm")]):
                 self.assertEqual(wrap_trace.weak_references(tmp), {"esp_phy_getstopcmd"})
 
     def test_no_objects_is_an_error(self):
