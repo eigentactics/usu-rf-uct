@@ -408,7 +408,7 @@
    "key": "ieee80211_send_action",
    "member": "ieee80211_action.o",
    "coverage": "whole",
-   "caller": "ht_recv_action_ba_addba_request"
+   "caller": "(held body)"
   },
   {
    "key": "ieee80211_recv_action_register",
@@ -1215,12 +1215,6 @@
    "caller": "ieee80211_ht_node_cleanup"
   },
   {
-   "key": "ampdu_alloc_rx_ba_index",
-   "member": "ieee80211_ht.o",
-   "coverage": "whole",
-   "caller": "ampdu_rx_start"
-  },
-  {
    "key": "ieee80211_ht_deattach",
    "member": "ieee80211_ht.o",
    "coverage": "whole",
@@ -1285,18 +1279,6 @@
    "member": "ieee80211_ht.o",
    "coverage": "whole",
    "caller": "wifi_create_sta"
-  },
-  {
-   "key": "ampdu_rx_start.constprop.0",
-   "member": "ieee80211_ht.o",
-   "coverage": "whole",
-   "caller": "ht_recv_action_ba_addba_request"
-  },
-  {
-   "key": "ht_recv_action_ba_addba_request",
-   "member": "ieee80211_ht.o",
-   "coverage": "whole",
-   "caller": "ieee80211_recv_action"
   },
   {
    "key": "ieee80211_ampdu_request",
@@ -2183,6 +2165,6 @@
   "candidate": 5453,
   "unverified": 2
  },
- "held_entries_scrubbed": 2,
+ "held_entries_scrubbed": 6,
  "held_note": "held bodies are recorded as counts only (coordinator 2026-12-21 claims-audit rule)"
 }
