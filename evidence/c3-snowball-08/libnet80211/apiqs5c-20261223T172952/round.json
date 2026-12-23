@@ -1,0 +1,14 @@
+{
+ "schema": "c3-libnet80211-round/1",
+ "variant": "apiqs5c",
+ "image": {
+  "bin_sha256": "216cfd610949420f7d95fb0f207a891cd1e1278689a97dc554bac07d0f132aa3",
+  "elf_sha256": "a79fab1b3f7f223f7ca501ef96ae4506a64cf525077ae5c56fc646c565f83094"
+ },
+ "conditions": "as round apiqs5b, with the parent SSID formed from P's base MAC (ESPM_ plus its last three bytes); esp_mesh_set_parent returned 0, but every manual connect to P's hidden mesh AP still ended with reason 201 and the board never joined (scenario status failed in retail and source: a probe set-up error, not a target behaviour); TX capped at 10 dBm and read back; per-round random mesh ID and router credentials, deleted; all three boards restored and read back",
+ "result": "attempt: probe set-up error (manual connect to the hidden mesh AP found no AP), no join, no candidate entered",
+ "outcome": {
+  "retail": "failed",
+  "source": "failed"
+ }
+}

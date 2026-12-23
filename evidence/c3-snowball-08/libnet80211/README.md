@@ -1816,3 +1816,31 @@ Desk finding:
 - The timer arm needs bit 1 or bit 3 of that byte, set by `scan_op_start` or `scan_next_channel` of the same scan,
   before the handler runs.
 - No ordering of public API calls was found that does this.
+
+## Board rounds apiqs5b, apiqs5c and apiqs5d (QUEUE-2 S5 redo on c3-9110 and c3-a3a8): attempts (2026-12-23)
+
+Three of our own C3 boards ran on our hostapd router (wpa2-plain, channel 1):
+- peer R (c3-9110): the fixed root, with two child slots;
+- peer P (c3-a3a8): R's child;
+- the measured board: told to take P as its parent with `esp_mesh_set_parent`.
+
+Max layer was 4 on all three. Round apiqs5 got `ESP_ERR_MESH_ARGUMENT` from `esp_mesh_set_parent` for two reasons:
+- `mesh_set_parent` rejects `MESH_NODE` at a layer equal to the max layer;
+- it rejects a parent password in this configuration.
+
+With max layer 4 and no password the call returned 0 in all three rounds:
+- **apiqs5b**: SSID formed from P's mesh-AP MAC. This was wrong: the mesh AP's SSID uses the base MAC.
+- **apiqs5c**: SSID formed from P's base MAC, before `esp_mesh_start`.
+- **apiqs5d**: follows ESP-IDF's `examples/mesh/manual_networking`:
+  - self-organised networking is turned off before start;
+  - a passive scan that shows hidden APs, then `esp_mesh_scan_get_ap_record` gives P's record;
+  - `esp_mesh_set_parent` is called with P's layer + 1 and P's mesh ID.
+
+In every round, in retail and source, each manual connect to P's mesh AP ended with reason 201 (no AP found), and
+the board never joined. These were set-up failures, not target behaviour. No candidate was entered. All three
+boards were restored and read back.
+
+Hypothesis: `esp_mesh_set_parent` turns self-organised networking off. `cnx_sta_connect_cmd` then skips the
+cached-candidate connect, whose gate at +0x42..+0x5c requires self-organised mode, and scans for the SSID instead.
+P's mesh AP is hidden, so that scan finds nothing. If this holds, the manual-parent route cannot put the measured
+board under P on this rig, and S5 needs another way to get it there. The three S5 bodies stay candidates.
