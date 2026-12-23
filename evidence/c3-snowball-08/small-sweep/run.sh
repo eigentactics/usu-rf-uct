@@ -28,7 +28,7 @@ for l in sys.stdin:
         l = re.sub(r"(\.text\.)?" + re.escape(n) + r"\+0x[0-9a-f]+", "held (private); see coordinator", l)
     sys.stdout.write(l)
 ' "$HELD"; }
-# 1. the unapproved one-way sites of the graded bodies still partial
+# 1. the one-way sites of the graded bodies not approved before review 94
 python3 - "$ROOT" "$RC" > "$OUT/resid.json" <<'PY'
 import json, sys
 root, rc = sys.argv[1], sys.argv[2]
@@ -39,11 +39,13 @@ out = {}
 for f in sorted(os.listdir(rc)):
     k = f[:-5]
     e = E.get(k)
-    if not e or e.get("archive") != "libmesh.a" or e.get("evidence_strength") != "partial":
+    if not e or e.get("archive") != "libmesh.a":
         continue
     r = json.load(open(os.path.join(rc, f)))
     bd = r.get("beyond_domain_sites") or {}
-    ap = {hex(int(x["site"], 16)) for x in inf.get(k, []) if x.get("archive") == "libmesh.a"}
+    # approvals older than this lane's review (94) are left out; review 94's own sites stay in
+    ap = {hex(int(x["site"], 16)) for x in inf.get(k, []) if x.get("archive") == "libmesh.a"
+          and "infeasible-review-94" not in x.get("reviewer", "")}
     ss = [hex(int(s, 16)) for s, v in r["conditional_branch_edges"].items()
           if int(s, 16) >= 0 and (len(v) != 2 or s in bd) and hex(int(s, 16)) not in ap]
     if ss:

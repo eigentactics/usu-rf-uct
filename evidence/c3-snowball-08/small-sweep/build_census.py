@@ -35,8 +35,10 @@ import c3_dispositions  # noqa: E402
 sys.path.pop(0)
 ARCHIVES = ("libmesh.a", "libespnow.a", "libwapi.a", "libcore.a")
 
+REVIEW94 = "infeasible-review-94"
 VOCAB = {
-    "approved": "in tools/infeasible_sites.json (independently reviewed)",
+    "approved (review 94)": "one of this lane's proof sites, approved by infeasible-review-94 (REVIEW-94.md) and now in "
+                            "tools/infeasible_sites.json; the note names the proof class",
     "guarded-args (review 78)": "entry NULL test of an argument every call site passes non-NULL under guardnn with "
                                 "[P-abort-PMP] (reviews 70/78); PROOF-guarded-args.md, for independent review",
     "constant-args (review 84 class F)": "the tested register holds an argument every call site passes as a "
@@ -184,15 +186,18 @@ def main():
         rc = json.load(open(rcdir / f"{body}.json"))
         edges = rc["conditional_branch_edges"]
         bd = rc.get("beyond_domain_sites") or {}
-        approved = {hex(int(r["site"], 16)) for r in inf.get(body, []) if r.get("archive") == e["archive"]}
+        approved = {hex(int(r["site"], 16)): r for r in inf.get(body, []) if r.get("archive") == e["archive"]}
         table = CLASSES.get(body, {})
         rows = {}
         for site, letter in sorted(pc[body]["sites"].items(), key=lambda kv: int(kv[0], 16)):
             h = hex(int(site, 16))
-            if h in approved:
+            if h in approved and REVIEW94 not in approved[h].get("reviewer", ""):
                 continue
             reached = edges.get(site, edges.get(h, []))
-            if body in not_default:
+            if h in approved:
+                c = {"class": "approved (review 94)",
+                     "note": (table[h][0] + ": " + table[h][1]) if h in table else "tools/infeasible_sites.json"}
+            elif body in not_default:
                 c = {"class": "domain-excluded (ruling)",
                      "note": f"terminal {c3_dispositions.terminal(body, e, tab)} disposition "
                              "(evidence/c3-snowball-08/dispositions.json); README 'Not in the default domain' column"}
@@ -240,7 +245,7 @@ def main():
         if b not in out:
             missing.append(f"{b}: hand-case body not partial in scope")
     for b in CLASSES:
-        if b not in out:
+        if b not in out and b not in synced:
             missing.append(f"{b}: table body not partial in scope")
     if missing:
         raise SystemExit("unclassified or inconsistent: " + ", ".join(missing))
@@ -252,10 +257,11 @@ def main():
                archive_sha256={"libmesh.a": entries[next(iter(out))]["archive_sha256"]},
                lane="claude/small-sweep", date="2026-12-22",
                scope=("every unapproved one-way site of the 195 graded libmesh.a partial entries (165 have one); "
-                      "strength_hold bodies (other lanes) as counts; "
+                      "strength_hold bodies (other lanes, and this lane's pool holds) as counts; "
                       "libespnow.a's 3 partial entries all carry a strength_hold; libwapi.a and libcore.a have none"),
-               graded_at=("f3b588a7 (tools/regress.py --keys --case-edges on a build host; 195/195 accepted); the 13 bodies "
-                          "with hand cases (CLOSED, hand_cases) regraded at 49a53809 with the searched pools (13/13 accepted)"),
+               graded_at=("eca53889 (tools/regress.py --keys --case-edges on a build host; 195/195 accepted; the edges "
+                          "equal those at f3b588a7 except the two review-94 F2 bodies); the 13 bodies with hand cases "
+                          "(CLOSED, hand_cases) regraded at 49a53809 with the searched pools (13/13 accepted)"),
                promoted_by_ledger_sync=sorted(synced),
                no_unapproved_site=dict(
                    note=("every one-way site is two-way through in-domain cases or approved, but the body grades "
@@ -274,6 +280,11 @@ def main():
                    closed=sum(len(v) for v in CLOSED.values()),
                    witnessed=sum(1 for b in out.values() for r in b["sites"].values()
                                  if r["class"].endswith("mesh-cases addendum)"))),
+               pool_notes={"_mesh_check_window_close_expire": (
+                   "0x70 and 0x7c are two-way with the searched pools only through their 0x166 arm, which needs "
+                   "_esp_timer_get_time to read earlier than the stored (earlier) reading; the clock is monotonic, so "
+                   "those pool cases are out of domain and the arms do not count (coordinator ruling 2026-12-22, "
+                   "mesh-cases); the body stays under the pool hold")},
                strength_hold_counts=dict(sorted(other.items())),
                bodies_by_readme_column=dict(sorted(bodies_by.items())),
                classes=VOCAB, counts=dict(sorted(counts.items())), bodies_with_class=dict(sorted(per_body.items())),

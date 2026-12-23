@@ -82,12 +82,12 @@ def values_at(member, fn, at, reg):
             d, mn, v = i['dest'], i['mn'], Q
             if not i['rel']:
                 if mn == 'li' and len(ops) == 2 and imm(ops[1]) is not None:
-                    v = frozenset([imm(ops[1])])
+                    v = frozenset([imm(ops[1]) & 0xffffffff])   # review 94: 32-bit values, masked
                 elif mn == 'mv' and len(ops) == 2:
                     v = frozenset([0]) if ops[1] == 'zero' else st.get(ops[1], Q)
                 elif mn == 'addi' and len(ops) == 3 and imm(ops[2]) is not None:
                     src = frozenset([0]) if ops[1] == 'zero' else st.get(ops[1], Q)
-                    v = frozenset(x + imm(ops[2]) for x in src) if all(isinstance(x, int) for x in src) else Q
+                    v = frozenset((x + imm(ops[2])) & 0xffffffff for x in src) if all(isinstance(x, int) for x in src) else Q
             st[d] = v if len(v) <= CAP else Q
         for t in succ[a]:
             old = IN.get(t)

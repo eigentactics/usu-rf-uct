@@ -58,9 +58,11 @@ computes; the missing arm is 0x6e, the in-domain arm 0xf4 (hand cases 0 and 1). 
 a constant: `esp_mesh_recv_xon` +0x126 passes 1 and `mesh_xon_task_main` +0x5f6 passes 0
 ([callconst.out](callconst.out)). Under each constant, [pathconst.py](pathconst.py)'s walk reaches the
 site only on the 0xf4 arm ([pathconst.out](pathconst.out)). This is the class-P lemma of
-[PROOF-constant-args.md](PROOF-constant-args.md), accepted by review 94 **with a pathconst.py sign fix
-required before reuse**: this row comes from the existing pathconst.out (before that fix) and must be
-re-checked with the fixed tool before it is approved.
+[PROOF-constant-args.md](PROOF-constant-args.md), accepted by review 94 with a pathconst.py fix (32-bit
+masking of `li` values and the entry constant, unsigned equality) required before reuse. Re-check with
+the fixed tool (review 94 applied, merged from claude/small-sweep fb3ca5c2; its controls and mutants
+pass, `controls/controls.py`): `pathconst.py` on this site with a2 = 0 and a2 = 1 gives the 0xf4 arm only
+for both constants, the same rows as pathconst.out.
 
 ## Domain points
 

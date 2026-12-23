@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Bethany Long <bethanylong.x90@gmail.com>
 # SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
-"""Broad class-P screen (small-sweep, 2026-12-22): for every analysis-debt or class-P site in census.json, is there an
+"""Broad class-P screen (small-sweep, 2026-12-22): for every analysis-debt site in census.json, and every class-P site (approved by review 94; its note names the class), is there an
 argument register that every call site of the body passes as a constant, such that under each constant
 pathconst.py's walk reaches the site only on arms in-domain cases already reach (or not at all)?
 
@@ -78,7 +78,7 @@ def main():
                 continue
             for s in R[body]:
                 row = cen[body]['sites'].get(s)
-                if not row or row['class'] not in ('analysis debt', 'constant-args (path lemma)'):
+                if not row or not (row['class'] == 'analysis debt' or row['note'].startswith('constant-args (path lemma)')):
                     continue
                 ind = set(row['outcomes_reached'])
                 if arms[s] <= ind:

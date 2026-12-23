@@ -11,9 +11,13 @@
  },
  "lane": "claude/small-sweep",
  "date": "2026-12-22",
- "scope": "every unapproved one-way site of the 195 graded libmesh.a partial entries (165 have one); strength_hold bodies (other lanes) as counts; libespnow.a's 3 partial entries all carry a strength_hold; libwapi.a and libcore.a have none",
- "graded_at": "f3b588a7 (tools/regress.py --keys --case-edges on a build host; 195/195 accepted); the 13 bodies with hand cases (CLOSED, hand_cases) regraded at 49a53809 with the searched pools (13/13 accepted)",
- "promoted_by_ledger_sync": [],
+ "scope": "every unapproved one-way site of the 195 graded libmesh.a partial entries (165 have one); strength_hold bodies (other lanes, and this lane's pool holds) as counts; libespnow.a's 3 partial entries all carry a strength_hold; libwapi.a and libcore.a have none",
+ "graded_at": "eca53889 (tools/regress.py --keys --case-edges on a build host; 195/195 accepted; the edges equal those at f3b588a7 except the two review-94 F2 bodies); the 13 bodies with hand cases (CLOSED, hand_cases) regraded at 49a53809 with the searched pools (13/13 accepted)",
+ "promoted_by_ledger_sync": [
+  "esp_mesh_send_root_switch",
+  "ieee80211_init_mesh_assoc_ie",
+  "mesh_coding_ie_key"
+ ],
  "no_unapproved_site": {
   "note": "every one-way site is two-way through in-domain cases or approved, but the body grades partial: verify.py's assert_hangs still lists sites the review-49 regrade made two-way, and without the searched mesh pools every one of these bodies loses counted arms (two-tree regress, README). Not promoted: the 2026-12-19 pool ruling (restore after pool pinning plus the libmesh domain screen) applies to them as to the 181 held bodies.",
   "bodies": [
@@ -53,16 +57,19 @@
   "closed": 10,
   "witnessed": 9
  },
+ "pool_notes": {
+  "_mesh_check_window_close_expire": "0x70 and 0x7c are two-way with the searched pools only through their 0x166 arm, which needs _esp_timer_get_time to read earlier than the stored (earlier) reading; the clock is monotonic, so those pool cases are out of domain and the arms do not count (coordinator ruling 2026-12-22, mesh-cases); the body stays under the pool hold"
+ },
  "strength_hold_counts": {
   "libespnow.a": 3,
-  "libmesh.a": 226
+  "libmesh.a": 227
  },
  "bodies_by_readme_column": {
-  "in-domain caller": 162,
+  "in-domain caller": 159,
   "not in the default domain": 3
  },
  "classes": {
-  "approved": "in tools/infeasible_sites.json (independently reviewed)",
+  "approved (review 94)": "one of this lane's proof sites, approved by infeasible-review-94 (REVIEW-94.md) and now in tools/infeasible_sites.json; the note names the proof class",
   "guarded-args (review 78)": "entry NULL test of an argument every call site passes non-NULL under guardnn with [P-abort-PMP] (reviews 70/78); PROOF-guarded-args.md, for independent review",
   "constant-args (review 84 class F)": "the tested register holds an argument every call site passes as a constant that fixes the outcome; PROOF-constant-args.md, for independent review",
   "log-slot class B (review 02 rule)": "NULL test of the OS adapter's _log_write slot loaded from g_osi_funcs_p; the approved class-B argument; PROOF-log-slot-B.md, for independent review",
@@ -75,30 +82,24 @@
  },
  "counts": {
   "analysis debt": 1102,
-  "constant-args (path lemma)": 8,
+  "approved (review 94)": 33,
   "constant-args (path lemma, mesh-cases addendum)": 1,
-  "constant-args (review 84 class F)": 5,
   "domain-excluded (ruling)": 7,
-  "guarded-args (mesh-cases addendum)": 8,
-  "guarded-args (review 78)": 14,
-  "log-slot class B (review 02 rule)": 9
+  "guarded-args (mesh-cases addendum)": 8
  },
  "bodies_with_class": {
   "analysis debt": 157,
-  "constant-args (path lemma)": 8,
+  "approved (review 94)": 18,
   "constant-args (path lemma, mesh-cases addendum)": 1,
-  "constant-args (review 84 class F)": 4,
   "domain-excluded (ruling)": 3,
-  "guarded-args (mesh-cases addendum)": 7,
-  "guarded-args (review 78)": 12,
-  "log-slot class B (review 02 rule)": 4
+  "guarded-args (mesh-cases addendum)": 7
  },
- "total": 1154,
+ "total": 1151,
  "label_family_counts": {
   "callee result outside its set": 219,
   "global g_is_mesh_started": 175,
   "global g_log_level": 120,
-  "arguments no real call site passes": 56,
+  "arguments no real call site passes": 53,
   "image-load screen": 25,
   "global g_is_standalone_sta": 18,
   "global g_mesh_topology": 18,
@@ -114,7 +115,7 @@
    "readme_column": "in-domain caller",
    "branch_coverage": "8/10",
    "classes": [
-    "constant-args (review 84 class F)"
+    "approved (review 94)"
    ],
    "sites": {
     "0x2": {
@@ -122,8 +123,8 @@
      "outcomes_reached": [
       "0x6"
      ],
-     "class": "constant-args (review 84 class F)",
-     "note": "the site tests the unmodified argument (argtests.out); every call site passes a constant (callconst.out) that selects the arm in-domain cases reach (pathconst.out)",
+     "class": "approved (review 94)",
+     "note": "constant-args (review 84 class F): the site tests the unmodified argument (argtests.out); every call site passes a constant (callconst.out) that selects the arm in-domain cases reach (pathconst.out)",
      "beyond_domain_outcomes": [
       "0x1a6"
      ],
@@ -342,7 +343,7 @@
    "branch_coverage": "6/10",
    "classes": [
     "analysis debt",
-    "constant-args (path lemma)"
+    "approved (review 94)"
    ],
    "sites": {
     "0x6a": {
@@ -350,8 +351,8 @@
      "outcomes_reached": [
       "0x6e"
      ],
-     "class": "constant-args (path lemma)",
-     "note": "every call site passes a constant (callconst.out); under each one pathconst.py reaches the site only on the in-domain arm or not at all",
+     "class": "approved (review 94)",
+     "note": "constant-args (path lemma): every call site passes a constant (callconst.out); under each one pathconst.py reaches the site only on the in-domain arm or not at all",
      "beyond_domain_outcomes": [
       "0x72"
      ],
@@ -935,7 +936,7 @@
    "readme_column": "in-domain caller",
    "branch_coverage": "13/14",
    "classes": [
-    "constant-args (path lemma)"
+    "approved (review 94)"
    ],
    "sites": {
     "0x78": {
@@ -943,8 +944,8 @@
      "outcomes_reached": [
       "0x7c"
      ],
-     "class": "constant-args (path lemma)",
-     "note": "every call site passes a constant (callconst.out); under each one pathconst.py reaches the site only on the in-domain arm or not at all",
+     "class": "approved (review 94)",
+     "note": "constant-args (path lemma): every call site passes a constant (callconst.out); under each one pathconst.py reaches the site only on the in-domain arm or not at all",
      "beyond_domain_outcomes": [
       "0x46"
      ],
@@ -959,7 +960,7 @@
    "branch_coverage": "3/6",
    "classes": [
     "analysis debt",
-    "guarded-args (review 78)"
+    "approved (review 94)"
    ],
    "sites": {
     "0x12": {
@@ -967,8 +968,8 @@
      "outcomes_reached": [
       "0x14"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
+     "class": "approved (review 94)",
+     "note": "guarded-args (review 78): every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
      "beyond_domain_outcomes": [
       "0x22"
      ],
@@ -1101,9 +1102,8 @@
    "branch_coverage": "1/37",
    "classes": [
     "analysis debt",
-    "guarded-args (mesh-cases addendum)",
-    "guarded-args (review 78)",
-    "log-slot class B (review 02 rule)"
+    "approved (review 94)",
+    "guarded-args (mesh-cases addendum)"
    ],
    "sites": {
     "0x42": {
@@ -1125,16 +1125,16 @@
      "outcomes_reached": [
       "0x4c"
      ],
-     "class": "log-slot class B (review 02 rule)",
-     "note": "rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
+     "class": "approved (review 94)",
+     "note": "log-slot class B (review 02 rule): rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
     },
     "0x8e": {
      "regress_class": "b",
      "outcomes_reached": [
       "0xe4"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
+     "class": "approved (review 94)",
+     "note": "guarded-args (review 78): every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
      "beyond_domain_outcomes": [
       "0x90"
      ],
@@ -1186,8 +1186,8 @@
      "outcomes_reached": [
       "0x112"
      ],
-     "class": "log-slot class B (review 02 rule)",
-     "note": "rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
+     "class": "approved (review 94)",
+     "note": "log-slot class B (review 02 rule): rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
     },
     "0x122": {
      "regress_class": "b",
@@ -2158,7 +2158,7 @@
    "branch_coverage": "5/18",
    "classes": [
     "analysis debt",
-    "guarded-args (review 78)"
+    "approved (review 94)"
    ],
    "sites": {
     "0xa6": {
@@ -2244,8 +2244,8 @@
      "outcomes_reached": [
       "0x1d6"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness"
+     "class": "approved (review 94)",
+     "note": "guarded-args (review 78): every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness"
     }
    }
   },
@@ -3015,7 +3015,7 @@
    "branch_coverage": "15/40",
    "classes": [
     "analysis debt",
-    "constant-args (review 84 class F)"
+    "approved (review 94)"
    ],
    "sites": {
     "0x2c": {
@@ -3023,8 +3023,8 @@
      "outcomes_reached": [
       "0x30"
      ],
-     "class": "constant-args (review 84 class F)",
-     "note": "the site tests the unmodified argument (argtests.out); every call site passes a constant (callconst.out) that selects the arm in-domain cases reach (pathconst.out)",
+     "class": "approved (review 94)",
+     "note": "constant-args (review 84 class F): the site tests the unmodified argument (argtests.out); every call site passes a constant (callconst.out) that selects the arm in-domain cases reach (pathconst.out)",
      "beyond_domain_outcomes": [
       "0x440"
      ],
@@ -3261,7 +3261,7 @@
    "branch_coverage": "1/33",
    "classes": [
     "analysis debt",
-    "guarded-args (review 78)"
+    "approved (review 94)"
    ],
    "sites": {
     "0x6e": {
@@ -3269,8 +3269,8 @@
      "outcomes_reached": [
       "0xc2"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
+     "class": "approved (review 94)",
+     "note": "guarded-args (review 78): every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
      "beyond_domain_outcomes": [
       "0x70"
      ],
@@ -3579,7 +3579,7 @@
    "branch_coverage": "3/20",
    "classes": [
     "analysis debt",
-    "guarded-args (review 78)"
+    "approved (review 94)"
    ],
    "sites": {
     "0x66": {
@@ -3587,8 +3587,8 @@
      "outcomes_reached": [
       "0xba"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
+     "class": "approved (review 94)",
+     "note": "guarded-args (review 78): every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
      "beyond_domain_outcomes": [
       "0x68"
      ],
@@ -3904,8 +3904,7 @@
    "branch_coverage": "7/23",
    "classes": [
     "analysis debt",
-    "guarded-args (review 78)",
-    "log-slot class B (review 02 rule)"
+    "approved (review 94)"
    ],
    "sites": {
     "0x1c": {
@@ -3913,8 +3912,8 @@
      "outcomes_reached": [
       "0x90"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
+     "class": "approved (review 94)",
+     "note": "guarded-args (review 78): every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
      "beyond_domain_outcomes": [
       "0x1e"
      ],
@@ -3966,8 +3965,8 @@
      "outcomes_reached": [
       "0xc6"
      ],
-     "class": "log-slot class B (review 02 rule)",
-     "note": "rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
+     "class": "approved (review 94)",
+     "note": "log-slot class B (review 02 rule): rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
     },
     "0xf8": {
      "regress_class": "b",
@@ -3988,8 +3987,8 @@
      "outcomes_reached": [
       "0x102"
      ],
-     "class": "log-slot class B (review 02 rule)",
-     "note": "rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
+     "class": "approved (review 94)",
+     "note": "log-slot class B (review 02 rule): rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
     },
     "0x156": {
      "regress_class": "u",
@@ -4004,8 +4003,8 @@
      "outcomes_reached": [
       "0x160"
      ],
-     "class": "log-slot class B (review 02 rule)",
-     "note": "rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
+     "class": "approved (review 94)",
+     "note": "log-slot class B (review 02 rule): rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
     },
     "0x244": {
      "regress_class": "u",
@@ -4020,8 +4019,8 @@
      "outcomes_reached": [
       "0x24e"
      ],
-     "class": "log-slot class B (review 02 rule)",
-     "note": "rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
+     "class": "approved (review 94)",
+     "note": "log-slot class B (review 02 rule): rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
     },
     "0x2c4": {
      "regress_class": "u",
@@ -4036,8 +4035,8 @@
      "outcomes_reached": [
       "0x2ce"
      ],
-     "class": "log-slot class B (review 02 rule)",
-     "note": "rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
+     "class": "approved (review 94)",
+     "note": "log-slot class B (review 02 rule): rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
     }
    }
   },
@@ -5996,29 +5995,6 @@
    },
    "regraded_branch_coverage": "1/24"
   },
-  "esp_mesh_send_root_switch": {
-   "readme_column": "in-domain caller",
-   "branch_coverage": "1/2",
-   "classes": [
-    "constant-args (path lemma)"
-   ],
-   "sites": {
-    "0x7c": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0x80"
-     ],
-     "class": "constant-args (path lemma)",
-     "note": "every call site passes a constant (callconst.out); under each one pathconst.py reaches the site only on the in-domain arm or not at all",
-     "beyond_domain_outcomes": [
-      "0x6e"
-     ],
-     "label_families": [
-      "arguments no real call site passes"
-     ]
-    }
-   }
-  },
   "esp_mesh_send_rtable_ack": {
    "readme_column": "in-domain caller",
    "branch_coverage": "4/15",
@@ -7347,29 +7323,6 @@
     }
    }
   },
-  "ieee80211_init_mesh_assoc_ie": {
-   "readme_column": "in-domain caller",
-   "branch_coverage": "4/5",
-   "classes": [
-    "guarded-args (review 78)"
-   ],
-   "sites": {
-    "0xc": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0xe"
-     ],
-     "class": "guarded-args (review 78)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
-     "beyond_domain_outcomes": [
-      "0x48"
-     ],
-     "label_families": [
-      "arguments no real call site passes"
-     ]
-    }
-   }
-  },
   "ieee80211_is_mesh_roots_valid": {
    "readme_column": "in-domain caller",
    "branch_coverage": "7/9",
@@ -7805,29 +7758,6 @@
     }
    }
   },
-  "mesh_coding_ie_key": {
-   "readme_column": "in-domain caller",
-   "branch_coverage": "2/3",
-   "classes": [
-    "guarded-args (review 78)"
-   ],
-   "sites": {
-    "0x8": {
-     "regress_class": "b",
-     "outcomes_reached": [
-      "0xa"
-     ],
-     "class": "guarded-args (review 78)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
-     "beyond_domain_outcomes": [
-      "0x2e"
-     ],
-     "label_families": [
-      "arguments no real call site passes"
-     ]
-    }
-   }
-  },
   "mesh_encrypt_ie_plain_key": {
    "readme_column": "in-domain caller",
    "branch_coverage": "2/9",
@@ -8128,8 +8058,7 @@
    "branch_coverage": "1/17",
    "classes": [
     "analysis debt",
-    "constant-args (path lemma)",
-    "constant-args (review 84 class F)"
+    "approved (review 94)"
    ],
    "sites": {
     "0x10a": {
@@ -8137,8 +8066,8 @@
      "outcomes_reached": [
       "0x160"
      ],
-     "class": "constant-args (review 84 class F)",
-     "note": "the site tests the unmodified argument (argtests.out); every call site passes a constant (callconst.out) that selects the arm in-domain cases reach (pathconst.out)",
+     "class": "approved (review 94)",
+     "note": "constant-args (review 84 class F): the site tests the unmodified argument (argtests.out); every call site passes a constant (callconst.out) that selects the arm in-domain cases reach (pathconst.out)",
      "beyond_domain_outcomes": [
       "0x10e"
      ],
@@ -8151,8 +8080,8 @@
      "outcomes_reached": [
       "0x118"
      ],
-     "class": "constant-args (path lemma)",
-     "note": "every call site passes a constant (callconst.out); under each one pathconst.py reaches the site only on the in-domain arm or not at all",
+     "class": "approved (review 94)",
+     "note": "constant-args (path lemma): every call site passes a constant (callconst.out); under each one pathconst.py reaches the site only on the in-domain arm or not at all",
      "beyond_domain_outcomes": [
       "0x10e"
      ],
@@ -8591,7 +8520,7 @@
    "branch_coverage": "9/12",
    "classes": [
     "analysis debt",
-    "constant-args (path lemma)"
+    "approved (review 94)"
    ],
    "sites": {
     "0x1a": {
@@ -8599,8 +8528,8 @@
      "outcomes_reached": [
       "0x1e"
      ],
-     "class": "constant-args (path lemma)",
-     "note": "every call site passes a constant (callconst.out); under each one pathconst.py reaches the site only on the in-domain arm or not at all",
+     "class": "approved (review 94)",
+     "note": "constant-args (path lemma): every call site passes a constant (callconst.out); under each one pathconst.py reaches the site only on the in-domain arm or not at all",
      "beyond_domain_outcomes": [
       "0xb4"
      ],
@@ -9655,7 +9584,7 @@
    "branch_coverage": "2/15",
    "classes": [
     "analysis debt",
-    "guarded-args (review 78)"
+    "approved (review 94)"
    ],
    "sites": {
     "0x62": {
@@ -9663,8 +9592,8 @@
      "outcomes_reached": [
       "0xb6"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
+     "class": "approved (review 94)",
+     "note": "guarded-args (review 78): every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
      "beyond_domain_outcomes": [
       "0x64"
      ],
@@ -9677,8 +9606,8 @@
      "outcomes_reached": [
       "0xec"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
+     "class": "approved (review 94)",
+     "note": "guarded-args (review 78): every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
      "beyond_domain_outcomes": [
       "0xba"
      ],
@@ -9720,7 +9649,7 @@
    "branch_coverage": "4/20",
    "classes": [
     "analysis debt",
-    "guarded-args (review 78)"
+    "approved (review 94)"
    ],
    "sites": {
     "0xb8": {
@@ -9728,8 +9657,8 @@
      "outcomes_reached": [
       "0xec"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
+     "class": "approved (review 94)",
+     "note": "guarded-args (review 78): every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
      "beyond_domain_outcomes": [
       "0xba"
      ],
@@ -10543,8 +10472,7 @@
    "branch_coverage": "10/30",
    "classes": [
     "analysis debt",
-    "guarded-args (review 78)",
-    "log-slot class B (review 02 rule)"
+    "approved (review 94)"
    ],
    "sites": {
     "0x16": {
@@ -10552,8 +10480,8 @@
      "outcomes_reached": [
       "0x34"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
+     "class": "approved (review 94)",
+     "note": "guarded-args (review 78): every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
      "beyond_domain_outcomes": [
       "0x18"
      ],
@@ -10566,8 +10494,8 @@
      "outcomes_reached": [
       "0x6a"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
+     "class": "approved (review 94)",
+     "note": "guarded-args (review 78): every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
      "beyond_domain_outcomes": [
       "0x6e"
      ],
@@ -10698,8 +10626,8 @@
      "outcomes_reached": [
       "0x170"
      ],
-     "class": "log-slot class B (review 02 rule)",
-     "note": "rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
+     "class": "approved (review 94)",
+     "note": "log-slot class B (review 02 rule): rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
     },
     "0x1b8": {
      "regress_class": "b",
@@ -12647,7 +12575,7 @@
    "branch_coverage": "2/19",
    "classes": [
     "analysis debt",
-    "constant-args (path lemma)"
+    "approved (review 94)"
    ],
    "sites": {
     "0xcc": {
@@ -12735,8 +12663,8 @@
      "outcomes_reached": [
       "0x162"
      ],
-     "class": "constant-args (path lemma)",
-     "note": "every call site passes a constant (callconst.out); under each one pathconst.py reaches the site only on the in-domain arm or not at all",
+     "class": "approved (review 94)",
+     "note": "constant-args (path lemma): every call site passes a constant (callconst.out); under each one pathconst.py reaches the site only on the in-domain arm or not at all",
      "beyond_domain_outcomes": [
       "0x1fa"
      ],
@@ -12830,7 +12758,7 @@
    "branch_coverage": "4/30",
    "classes": [
     "analysis debt",
-    "constant-args (path lemma)"
+    "approved (review 94)"
    ],
    "sites": {
     "0x1e": {
@@ -12852,8 +12780,8 @@
      "outcomes_reached": [
       "0x276"
      ],
-     "class": "constant-args (path lemma)",
-     "note": "every call site passes a constant (callconst.out); under each one pathconst.py reaches the site only on the in-domain arm or not at all",
+     "class": "approved (review 94)",
+     "note": "constant-args (path lemma): every call site passes a constant (callconst.out); under each one pathconst.py reaches the site only on the in-domain arm or not at all",
      "beyond_domain_outcomes": [
       "0xb0"
      ],
@@ -13420,10 +13348,7 @@
    "branch_coverage": "7/19",
    "classes": [
     "analysis debt",
-    "constant-args (path lemma)",
-    "constant-args (review 84 class F)",
-    "guarded-args (review 78)",
-    "log-slot class B (review 02 rule)"
+    "approved (review 94)"
    ],
    "sites": {
     "0xe": {
@@ -13431,8 +13356,8 @@
      "outcomes_reached": [
       "0x76"
      ],
-     "class": "guarded-args (review 78)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
+     "class": "approved (review 94)",
+     "note": "guarded-args (review 78): every call site passes the tested argument non-NULL (guard-rows.txt, guardnn_pmp.py --callers over the 17 pinned archives; no REF/MID); the missing arm is the NULL arm and the non-NULL arm has an in-domain witness",
      "beyond_domain_outcomes": [
       "0x10"
      ],
@@ -13485,16 +13410,16 @@
      "outcomes_reached": [
       "0xa6"
      ],
-     "class": "log-slot class B (review 02 rule)",
-     "note": "rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
+     "class": "approved (review 94)",
+     "note": "log-slot class B (review 02 rule): rd.py (review 05): every reaching definition is lw +332 of a g_osi_funcs_p load (logslot-rd.tsv)"
     },
     "0xd8": {
      "regress_class": "b",
      "outcomes_reached": [
       "0xdc"
      ],
-     "class": "constant-args (review 84 class F)",
-     "note": "the site tests the unmodified argument (argtests.out); every call site passes a constant (callconst.out) that selects the arm in-domain cases reach (pathconst.out)",
+     "class": "approved (review 94)",
+     "note": "constant-args (review 84 class F): the site tests the unmodified argument (argtests.out); every call site passes a constant (callconst.out) that selects the arm in-domain cases reach (pathconst.out)",
      "beyond_domain_outcomes": [
       "0x250"
      ],
@@ -13507,8 +13432,8 @@
      "outcomes_reached": [
       "0x1a4"
      ],
-     "class": "constant-args (review 84 class F)",
-     "note": "the site tests the unmodified argument (argtests.out); every call site passes a constant (callconst.out) that selects the arm in-domain cases reach (pathconst.out)",
+     "class": "approved (review 94)",
+     "note": "constant-args (review 84 class F): the site tests the unmodified argument (argtests.out); every call site passes a constant (callconst.out) that selects the arm in-domain cases reach (pathconst.out)",
      "beyond_domain_outcomes": [
       "0x198"
      ],
@@ -13519,8 +13444,8 @@
     "0x1a0": {
      "regress_class": "b",
      "outcomes_reached": [],
-     "class": "constant-args (path lemma)",
-     "note": "every call site passes a0 = 0 (callconst); under it pathconst.py never reaches the site, and no in-domain case does (broadconst.out)",
+     "class": "approved (review 94)",
+     "note": "constant-args (path lemma): every call site passes a0 = 0 (callconst); under it pathconst.py never reaches the site, and no in-domain case does (broadconst.out)",
      "beyond_domain_outcomes": [
       "0x1a4",
       "0x64"

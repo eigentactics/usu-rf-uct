@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-guarded-args (libmesh): entry zero tests of arguments every caller passes non-NULL
 
-Author: small-sweep (claude/small-sweep), 2026-12-22. **For independent review.** Not in
+Author: small-sweep (claude/small-sweep), 2026-12-22. **Approved by independent review 94** (2026-12-22, all sites; [REVIEW-94.md](REVIEW-94.md)). The entries are in
 `tools/infeasible_sites.json`.
 
 Method: the approved guarded-args method (PROOF-ht-guarded-args, review 52; PROOF-refresh-guarded-args,
@@ -13,7 +13,7 @@ applied to `libmesh.a` sha256 `5158635a2a8f8e819f63c054b77d23d5b754752c8c955e4ee
 Callers are searched in all 17 archives of `tools/c3-radio-archives.sha256`. Offsets are from each
 body's first byte.
 
-## Sites (14 in 12 bodies)
+## Sites (16 in 12 bodies)
 
 Each site is a zero test of a register whose only origin, on every path from the body's entry, is
 the named incoming argument ([argtests.out](argtests.out): a forward may-analysis of register origins;
@@ -30,7 +30,9 @@ labelled cases (`beyond_domain_outcomes`), except at `esp_mesh_get_conflict_root
 | `esp_mesh_process_bcast` | mesh_main.o | 0x6e | a0 | 0x70 | 0xc2 | `esp_mesh_forward_packet` +0x1d6 | no |
 | `esp_mesh_process_mcast` | mesh_main.o | 0x66 | a0 | 0x68 | 0xba | `esp_mesh_forward_packet` +0x23a | no |
 | `esp_mesh_push_to_tcpip_queue` | mesh.o | 0x1c | a0 | 0x1e | 0x90 | `esp_mesh_delivery_toDS` +0x162, `mesh_send_block_main` +0x228 | no |
+| `ieee80211_init_mesh_assoc_ie` | mesh_quick.o | 0xa | a0 | 0x48 | 0xc | libnet80211 `ieee80211_mesh_quick_init` +0xb4 | no (guarded value + 2) |
 | `ieee80211_init_mesh_assoc_ie` | mesh_quick.o | 0xc | a1 | 0x48 | 0xe | libnet80211 `ieee80211_mesh_quick_init` +0xb4 | no |
+| `mesh_coding_ie_key` | mesh_quick.o | 0x6 | a4 (a0) | 0x2e | 0x8 | `esp_mesh_encrypt_vnd_ie` +0x52, `esp_mesh_decrypt_vnd_ie` +0x52 | no |
 | `mesh_coding_ie_key` | mesh_quick.o | 0x8 | a1 | 0x2e | 0xa | `esp_mesh_encrypt_vnd_ie` +0x52, `esp_mesh_decrypt_vnd_ie` +0x52 | no |
 | `mesh_process_mgmt_root_switch` | mesh_main.o | 0x62 | a0 | 0x64 | 0xb6 | `esp_mesh_process_options` +0x19c (tail call) | yes |
 | `mesh_process_mgmt_root_switch` | mesh_main.o | 0xb8 | a1 | 0xba | 0xec | `esp_mesh_process_options` +0x19c (tail call) | yes |
@@ -39,8 +41,17 @@ labelled cases (`beyond_domain_outcomes`), except at `esp_mesh_get_conflict_root
 | `mesh_select_parent` | mesh_parent.o | 0x68 | a5 (a1) | 0x6e | 0x6a | `esp_mesh_parent_select` +0x24c | no |
 | `scan_result_print` | mesh_parent.o | 0xe | a1 | 0x10 | 0x76 | `esp_mesh_scan_done` +0x396, +0x4b6 | no |
 
-If approved, `ieee80211_init_mesh_assoc_ie` and `mesh_coding_ie_key` have no other unapproved one-way
-site and become `strong` through `tools/ledger_sync.py`; the other bodies keep the sites census.json lists.
+**Added under coordinator ruling F2 (review 94):** `mesh_coding_ie_key` 0x6 and
+`ieee80211_init_mesh_assoc_ie` 0xa test **a0**, which no real caller passes NULL (both callers of
+`mesh_coding_ie_key` pass their a3 after testing it non-zero; `ieee80211_mesh_quick_init` passes its
+allocation result + 2, the result tested non-NULL and used first). Their NULL arms had been counted
+two-way through `mesh_null_args.py` cases with a0 = NULL, which screen (ii) admitted because
+`w5x_caller_args.json` gives a0 as non-constant. A `nonnull` rule for a0 of both bodies in
+`oracle/rv32/w5x_msg_fields.json` now labels those cases beyond domain, so the sites are one-way in
+domain (the bodies' literal in-domain coverage is 1/3 and 3/5) and approved here.
+
+With these, `ieee80211_init_mesh_assoc_ie` and `mesh_coding_ie_key` have no unapproved one-way site and
+become `strong` through `tools/ledger_sync.py`; the other bodies keep the sites census.json lists.
 
 ## Claim
 
