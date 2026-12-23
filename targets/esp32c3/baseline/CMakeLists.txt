@@ -3839,6 +3839,8 @@ if("chm_init" IN_LIST C3_RATE_HELPERS AND TARGET esp_phy_librftest)
         write_flash_init_para
     )
     get_target_property(stock_rftest esp_phy_librftest IMPORTED_LOCATION)
+    # librftest's retail data in C (evidence/c3-cert-02), so the archive can stay out of the link.
+    c3_data_members(librftest.a rftest_edits)
     string(SHA256 rftest_variant "${rftest_edits}")
     set(rftest_dir "${CMAKE_CURRENT_BINARY_DIR}/wifi-abi/rftest-${rftest_variant}")
     set(rftest_archive "${rftest_dir}/librftest.a")

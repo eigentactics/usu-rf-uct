@@ -21,6 +21,9 @@
 #                 (build only; the MACs are compiled in, never flashed here)
 #   ble-mesh, ble-mesh-lc, ble-mesh-prov  check-ble-workload.sh mesh-removed / mesh-lc-removed /
 #                 mesh-prov-removed (BLE mesh onoff_server, log-compressed, provisioner)
+#   cert          check-ble-workload.sh removed with C3_BLE_ADV_ONLY=ON C3_CERT_LOCAL=ON: the cert-test
+#                 start-up workload (CONFIG_ESP_PHY_ENABLE_CERT_TEST=y, evidence/c3-cert-01), the
+#                 image that links librftest.a and libbttestmode.a
 # Run through testq, from the repository root, with ESP-IDF sourced. Writes OUT_DIR/summary.txt,
 # OUT_DIR/<image>-{identity,archive-out}.json and OUT_DIR/image-hashes.txt. Exit 1 on any failure.
 set -uo pipefail
@@ -54,7 +57,7 @@ build() {  # build IMAGE VARIANT(base|out) -> prints the build directory
             C3_APP_ROLES=ours bench/app-ab/build.sh bench/app-ab/apps/espnow-pair \
                 "$PWD/local/archive-out-pair/espnow-pair-$variant" > "$out/espnow-pair-$variant.log" 2>&1 || return 1
             echo "$PWD/local/archive-out-pair/espnow-pair-$variant/ours" ;;
-        ble|ble-flash|ble-mesh|ble-mesh-lc|ble-mesh-prov)
+        ble|ble-flash|ble-mesh|ble-mesh-lc|ble-mesh-prov|cert)
             local v=removed
             case $image in
                 ble-flash) v=removed-flash ;;
@@ -62,7 +65,11 @@ build() {  # build IMAGE VARIANT(base|out) -> prints the build directory
                 ble-mesh-lc) v=mesh-lc-removed ;;
                 ble-mesh-prov) v=mesh-prov-removed ;;
             esac
-            tools/check-ble-workload.sh "$v" > "$out/$image-$variant.log" 2>&1 || return 1
+            if [[ $image == cert ]]; then
+                C3_BLE_ADV_ONLY=ON C3_CERT_LOCAL=ON tools/check-ble-workload.sh "$v" > "$out/$image-$variant.log" 2>&1 || return 1
+            else
+                tools/check-ble-workload.sh "$v" > "$out/$image-$variant.log" 2>&1 || return 1
+            fi
             # check-ble-workload.sh has one output directory: keep this variant's build aside.
             rm -rf "$PWD/local/archive-out-pair/$image-$variant"
             mkdir -p "$PWD/local/archive-out-pair/$image-$variant"
