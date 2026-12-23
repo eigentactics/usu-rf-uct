@@ -38,6 +38,7 @@ option(C3_ESPNOW_LOCAL "With C3_BLE_WORKLOAD (GATT): run the local ESP-NOW peer-
 option(C3_WAPI_LOCAL "With C3_BLE_WORKLOAD (GATT): run the WAPI-PSK station workload instead of BLE (main/ble_wapi_local.c; needs sdkconfig.wapi)" OFF)
 option(C3_PHY_LOCAL "With C3_BLE_WORKLOAD (GATT): run the local PHY workload instead of BLE (main/ble_phy_local.c; needs sdkconfig.phy)" OFF)
 option(C3_CERT_LOCAL "With C3_BLE_WORKLOAD (GATT): run the local cert-test start-up workload instead of BLE (main/ble_cert_local.c; needs CONFIG_ESP_PHY_ENABLE_CERT_TEST)" OFF)
+set(C3_CERT_STEPS "" CACHE STRING "With C3_CERT_LOCAL: extra cert-test steps after init, a list of rx (Wi-Fi RX test) and tx (one bounded Wi-Fi TX burst)")
 option(C3_BLE_MESH_RETAIL "Keep retail libble_mesh.a even with C3_RATE_HELPERS (the mesh-ctrl-only diagnostic variant)" OFF)
 option(C3_EXTRA_WORKLOADS "Getters, power save, background scan, reconnect and SoftAP deauth in the probe" OFF)
 option(C3_CANDIDATE_WORKLOADS "With C3_EXTRA_WORKLOADS: candidate-reach API steps (vendor IEs, passive scans, promiscuous RX, ROC, action TX, ESP-NOW, raw TX, country)" OFF)
