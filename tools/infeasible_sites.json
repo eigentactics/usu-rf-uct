@@ -3742,6 +3742,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x6a",
+        "argument": "Guarded-args (review 78 method, mesh-cases addendum): the site tests the unmodified incoming a0 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a0 is non-NULL on every path ([P-abort-PMP] at esp_mesh_process_ucast +0x94c (one dereference on the only path, offset 18)). The zero arm is never taken in domain; the non-NULL arm is reached by an in-domain hand case. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-mesh-cases.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/hand-cases.json; evidence/c3-snowball-08/small-sweep/REVIEW-97.md",
+        "author": "claude/mesh-cases",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-97, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-97 (evidence/c3-snowball-08/small-sweep/REVIEW-97.md): reviewer re-derived the caller census (own relocation scan of the 17 archives), checked every call-site verdict with an independent checker and by hand (the [P-abort-PMP] dereference offsets included), with a mutation control; the in-domain arm's witness is a mesh-cases hand case."
       }
     ],
     "esp_mesh_disconnect": [
@@ -4042,6 +4052,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x8e",
+        "argument": "Guarded-args (review 78 method, mesh-cases addendum): the site tests the unmodified incoming a0 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a0 is non-NULL on every path ([P-abort-PMP] at mesh_rx_task_main +0x286 (offset 0)). The zero arm is never taken in domain; the non-NULL arm is reached by an in-domain hand case. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-mesh-cases.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/hand-cases.json; evidence/c3-snowball-08/small-sweep/REVIEW-97.md",
+        "author": "claude/mesh-cases",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-97, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-97 (evidence/c3-snowball-08/small-sweep/REVIEW-97.md): reviewer re-derived the caller census (own relocation scan of the 17 archives), checked every call-site verdict with an independent checker and by hand (the [P-abort-PMP] dereference offsets included), with a mutation control; the in-domain arm's witness is a mesh-cases hand case."
       }
     ],
     "esp_mesh_free_context": [
@@ -6770,6 +6790,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x68",
+        "argument": "Guarded-args (review 78 method, mesh-cases addendum): the site tests the unmodified incoming a0 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a0 is non-NULL on every path ([P-abort-PMP] at mesh_rx_task_main +0x1c0 (offset 0)). The zero arm is never taken in domain; the non-NULL arm is reached by an in-domain hand case. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-mesh-cases.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/hand-cases.json; evidence/c3-snowball-08/small-sweep/REVIEW-97.md",
+        "author": "claude/mesh-cases",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-97, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-97 (evidence/c3-snowball-08/small-sweep/REVIEW-97.md): reviewer re-derived the caller census (own relocation scan of the 17 archives), checked every call-site verdict with an independent checker and by hand (the [P-abort-PMP] dereference offsets included), with a mutation control; the in-domain arm's witness is a mesh-cases hand case."
       }
     ],
     "esp_mesh_refresh_routing_table": [
@@ -7532,6 +7562,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x90",
+        "argument": "Guarded-args (review 78 method, mesh-cases addendum): the site tests the unmodified incoming a2 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a2 is non-NULL on every path (all seven calls pass a stack address or a guarded argument). The zero arm is never taken in domain; the non-NULL arm is reached by an in-domain hand case. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-mesh-cases.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/hand-cases.json; evidence/c3-snowball-08/small-sweep/REVIEW-97.md",
+        "author": "claude/mesh-cases",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-97, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-97 (evidence/c3-snowball-08/small-sweep/REVIEW-97.md): reviewer re-derived the caller census (own relocation scan of the 17 archives), checked every call-site verdict with an independent checker and by hand (the [P-abort-PMP] dereference offsets included), with a mutation control; the in-domain arm's witness is a mesh-cases hand case."
       }
     ],
     "esp_mesh_send_rtable_ack": [
@@ -7870,6 +7910,26 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-74, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "Review 74 A: 298 sites approvable with changes (a)-(e), applied in the revised proof."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x90",
+        "argument": "Guarded-args (review 78 method, mesh-cases addendum): the site tests the unmodified incoming a0 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a0 is non-NULL on every path (guarded value plus constant at esp_mesh_recv_xon +0x126; stack address at mesh_xon_task_main +0x5f6). The zero arm is never taken in domain; the non-NULL arm is reached by an in-domain hand case. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-mesh-cases.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/hand-cases.json; evidence/c3-snowball-08/small-sweep/REVIEW-97.md",
+        "author": "claude/mesh-cases",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-97, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-97 (evidence/c3-snowball-08/small-sweep/REVIEW-97.md): reviewer re-derived the caller census (own relocation scan of the 17 archives), checked every call-site verdict with an independent checker and by hand (the [P-abort-PMP] dereference offsets included), with a mutation control; the in-domain arm's witness is a mesh-cases hand case."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0xf0",
+        "argument": "Constant-args, class P (path lemma accepted by review 94; mesh-cases addendum): every entry is a direct call listed by callers.py over the 17 pinned archives (no REF/MID, not public, no ROM binding) and the two call sites pass a2 = 1 (esp_mesh_recv_xon +0x126) and a2 = 0 (mesh_xon_task_main +0x5f6) (callconst.py); the forward constant walk with the review-94-fixed pathconst.py reaches the site only on the 0xf4 arm under both constants (0x6e needs a2 above 1). Register facts only.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-mesh-cases.md; evidence/c3-snowball-08/small-sweep/callconst.out; evidence/c3-snowball-08/small-sweep/pathconst.out; evidence/c3-snowball-08/small-sweep/REVIEW-97.md",
+        "author": "claude/mesh-cases",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-97, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-97 (evidence/c3-snowball-08/small-sweep/REVIEW-97.md): reviewer re-derived the caller census (own relocation scan of the 17 archives), checked every call-site verdict with an independent checker and by hand (the [P-abort-PMP] dereference offsets included), with a mutation control; the in-domain arm's witness is a mesh-cases hand case."
       }
     ],
     "esp_mesh_set_ap_connections": [
@@ -13380,6 +13440,26 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-06, 2026-12-18",
         "reviewed": "2026-12-18",
         "review_notes": "Reviewer used a per-site backward slice (not rd.py) over all 4269 libmesh zero-tests; exactly the 688 class A sites pass, matching rd.py site for site; 8 synthetic mutations rejected at every site; approved under the amended domain."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x88",
+        "argument": "Guarded-args (review 78 method, mesh-cases addendum): the site tests the unmodified incoming a0 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a0 is non-NULL on every path ([P-abort-PMP] at esp_mesh_process_options +0x1ca (offset 0)). The zero arm is never taken in domain; the non-NULL arm is reached by an in-domain hand case. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-mesh-cases.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/hand-cases.json; evidence/c3-snowball-08/small-sweep/REVIEW-97.md",
+        "author": "claude/mesh-cases",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-97, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-97 (evidence/c3-snowball-08/small-sweep/REVIEW-97.md): reviewer re-derived the caller census (own relocation scan of the 17 archives), checked every call-site verdict with an independent checker and by hand (the [P-abort-PMP] dereference offsets included), with a mutation control; the in-domain arm's witness is a mesh-cases hand case."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x264",
+        "argument": "Guarded-args (review 78 method, mesh-cases addendum): the site tests the unmodified incoming a1 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a1 is non-NULL on every path (a1 is the frame pointer plus 3 at esp_mesh_process_options +0x1ca: the pointer is NN by [P-abort-PMP] (offset 0) and +3 by the guarded-value-plus-constant rule (review 16); the tested register is the entry a1 (its other definition flows only to exit)). The zero arm is never taken in domain; the non-NULL arm is reached by an in-domain hand case. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-mesh-cases.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/hand-cases.json; evidence/c3-snowball-08/small-sweep/REVIEW-97.md",
+        "author": "claude/mesh-cases",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-97, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-97 (evidence/c3-snowball-08/small-sweep/REVIEW-97.md): reviewer re-derived the caller census (own relocation scan of the 17 archives), checked every call-site verdict with an independent checker and by hand (the [P-abort-PMP] dereference offsets included), with a mutation control; the in-domain arm's witness is a mesh-cases hand case."
       }
     ],
     "mesh_process_root_candidate": [
@@ -23440,6 +23520,16 @@
         "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-94, 2026-12-22",
         "reviewed": "2026-12-22",
         "review_notes": "APPROVED by infeasible-review-94 (evidence/c3-snowball-08/small-sweep/REVIEW-94.md): reviewer re-derived the caller census (own readelf scan of the 17 archives), re-ran the tools and checked each site by hand; tool controls c94.S/c94b.S and mutants in controls/."
+      },
+      {
+        "archive": "libmesh.a",
+        "site": "0x122",
+        "argument": "Guarded-args (review 78 method, mesh-cases addendum): the site tests the unmodified incoming a1 against zero (argtests.py origin analysis); every entry is a direct R_RISCV_CALL listed by callers.py over the 17 pinned archives (no REF/MID; not public, not in ESP-IDF source or the C3 ROM linker scripts), and at each call a1 is non-NULL on every path (a1 is a stack slot address at both calls). The zero arm is never taken in domain; the non-NULL arm is reached by an in-domain hand case. Register facts only; independent of concurrency, callbacks and memory contents.",
+        "evidence": "evidence/c3-snowball-08/small-sweep/PROOF-mesh-cases.md; evidence/c3-snowball-08/small-sweep/guard-rows.txt; evidence/c3-snowball-08/small-sweep/hand-cases.json; evidence/c3-snowball-08/small-sweep/REVIEW-97.md",
+        "author": "claude/mesh-cases",
+        "reviewer": "independent Claude reviewer (coordinator-run), infeasible-review-97, 2026-12-22",
+        "reviewed": "2026-12-22",
+        "review_notes": "APPROVED by infeasible-review-97 (evidence/c3-snowball-08/small-sweep/REVIEW-97.md): reviewer re-derived the caller census (own relocation scan of the 17 archives), checked every call-site verdict with an independent checker and by hand (the [P-abort-PMP] dereference offsets included), with a mutation control; the in-domain arm's witness is a mesh-cases hand case."
       }
     ],
     "scan_result_print": [

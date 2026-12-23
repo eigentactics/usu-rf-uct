@@ -36,9 +36,13 @@ sys.path.pop(0)
 ARCHIVES = ("libmesh.a", "libespnow.a", "libwapi.a", "libcore.a")
 
 REVIEW94 = "infeasible-review-94"
+# this lane's reviews whose approved sites stay listed (with their proof class in the note)
+REVIEWS = {REVIEW94: "approved (review 94)", "infeasible-review-97": "approved (review 97)"}
 VOCAB = {
     "approved (review 94)": "one of this lane's proof sites, approved by infeasible-review-94 (REVIEW-94.md) and now in "
                             "tools/infeasible_sites.json; the note names the proof class",
+    "approved (review 97)": "a mesh-cases addendum site (PROOF-mesh-cases.md), approved by infeasible-review-97 "
+                            "(REVIEW-97.md) and now in tools/infeasible_sites.json; the note names the proof class",
     "guarded-args (review 78)": "entry NULL test of an argument every call site passes non-NULL under guardnn with "
                                 "[P-abort-PMP] (reviews 70/78); PROOF-guarded-args.md, for independent review",
     "constant-args (review 84 class F)": "the tested register holds an argument every call site passes as a "
@@ -191,11 +195,12 @@ def main():
         rows = {}
         for site, letter in sorted(pc[body]["sites"].items(), key=lambda kv: int(kv[0], 16)):
             h = hex(int(site, 16))
-            if h in approved and REVIEW94 not in approved[h].get("reviewer", ""):
+            rev = next((v for k, v in REVIEWS.items() if h in approved and k in approved[h].get("reviewer", "")), None)
+            if h in approved and rev is None:
                 continue
             reached = edges.get(site, edges.get(h, []))
             if h in approved:
-                c = {"class": "approved (review 94)",
+                c = {"class": rev,
                      "note": (table[h][0] + ": " + table[h][1]) if h in table else "tools/infeasible_sites.json"}
             elif body in not_default:
                 c = {"class": "domain-excluded (ruling)",
@@ -275,16 +280,24 @@ def main():
                          "generic base, no searched pool) for the 19 case-debt sites of the small-sweep census (13 bodies). "
                          "closed: sites now two-way in domain (closed_by_hand_cases per body); witnessed: one-way sites whose "
                          "in-domain arm now has a witness, the other arm excluded by the classes above (PROOF-mesh-cases.md, "
-                         "for review). Ledger: branch coverage raised only where the body grades the same without the "
+                         "approved by review 97). Ledger: branch coverage raised only where the body grades the same without the "
                          "searched pools (esp_mesh_ap_list_find 4/11 -> 5/11); the others depend on the pools (README)."),
                    closed=sum(len(v) for v in CLOSED.values()),
                    witnessed=sum(1 for b in out.values() for r in b["sites"].values()
-                                 if r["class"].endswith("mesh-cases addendum)"))),
+                                 if r["class"] == "approved (review 97)")),
                pool_notes={"_mesh_check_window_close_expire": (
                    "0x70 and 0x7c are two-way with the searched pools only through their 0x166 arm, which needs "
                    "_esp_timer_get_time to read earlier than the stored (earlier) reading; the clock is monotonic, so "
                    "those pool cases are out of domain and the arms do not count (coordinator ruling 2026-12-22, "
-                   "mesh-cases); the body stays under the pool hold")},
+                   "mesh-cases); the body stays under the pool hold (strength_hold)")},
+               clock_notes={"esp_mesh_ie_monitor": (
+                   "oracle/rv32/mesh_ret_cases/esp_mesh_ie_monitor.json (tools/mesh_ret_search.py, not a hand case) scripts "
+                   "_esp_timer_get_time as 2^32 + 4096 us, then 4096 us: the clock runs backwards after the first read, "
+                   "so by the 2026-12-22 clock ruling nothing it reaches after its second read counts (review 97). Its "
+                   "credited arm 0xbc->0xc2 is decided on the first read and stands. Check (mesh-cases regrade at the "
+                   "review-97 commit, with the pools): the case reaches only 0x34->0x98, 0xb8->0xbc and 0xbc->0xc2 and "
+                   "records no branch outcome after that; without the case the body fails (0xbc one-way), with it 3/6 as in "
+                   "the ledger, so no counted arm rests on the backwards read")},
                strength_hold_counts=dict(sorted(other.items())),
                bodies_by_readme_column=dict(sorted(bodies_by.items())),
                classes=VOCAB, counts=dict(sorted(counts.items())), bodies_with_class=dict(sorted(per_body.items())),

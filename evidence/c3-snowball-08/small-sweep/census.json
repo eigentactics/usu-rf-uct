@@ -53,16 +53,19 @@
   ]
  },
  "hand_cases": {
-  "note": "in-domain hand cases with a coherent per-body state (oracle/rv32/mesh_ret_cases/<body>.json, generic base, no searched pool) for the 19 case-debt sites of the small-sweep census (13 bodies). closed: sites now two-way in domain (closed_by_hand_cases per body); witnessed: one-way sites whose in-domain arm now has a witness, the other arm excluded by the classes above (PROOF-mesh-cases.md, for review). Ledger: branch coverage raised only where the body grades the same without the searched pools (esp_mesh_ap_list_find 4/11 -> 5/11); the others depend on the pools (README).",
+  "note": "in-domain hand cases with a coherent per-body state (oracle/rv32/mesh_ret_cases/<body>.json, generic base, no searched pool) for the 19 case-debt sites of the small-sweep census (13 bodies). closed: sites now two-way in domain (closed_by_hand_cases per body); witnessed: one-way sites whose in-domain arm now has a witness, the other arm excluded by the classes above (PROOF-mesh-cases.md, approved by review 97). Ledger: branch coverage raised only where the body grades the same without the searched pools (esp_mesh_ap_list_find 4/11 -> 5/11); the others depend on the pools (README).",
   "closed": 10,
   "witnessed": 9
  },
  "pool_notes": {
-  "_mesh_check_window_close_expire": "0x70 and 0x7c are two-way with the searched pools only through their 0x166 arm, which needs _esp_timer_get_time to read earlier than the stored (earlier) reading; the clock is monotonic, so those pool cases are out of domain and the arms do not count (coordinator ruling 2026-12-22, mesh-cases); the body stays under the pool hold"
+  "_mesh_check_window_close_expire": "0x70 and 0x7c are two-way with the searched pools only through their 0x166 arm, which needs _esp_timer_get_time to read earlier than the stored (earlier) reading; the clock is monotonic, so those pool cases are out of domain and the arms do not count (coordinator ruling 2026-12-22, mesh-cases); the body stays under the pool hold (strength_hold)"
+ },
+ "clock_notes": {
+  "esp_mesh_ie_monitor": "oracle/rv32/mesh_ret_cases/esp_mesh_ie_monitor.json (tools/mesh_ret_search.py, not a hand case) scripts _esp_timer_get_time as 2^32 + 4096 us, then 4096 us: the clock runs backwards after the first read, so by the 2026-12-22 clock ruling nothing it reaches after its second read counts (review 97). Its credited arm 0xbc->0xc2 is decided on the first read and stands. Check (mesh-cases regrade at the review-97 commit, with the pools): the case reaches only 0x34->0x98, 0xb8->0xbc and 0xbc->0xc2 and records no branch outcome after that; without the case the body fails (0xbc one-way), with it 3/6 as in the ledger, so no counted arm rests on the backwards read"
  },
  "strength_hold_counts": {
   "libespnow.a": 3,
-  "libmesh.a": 227
+  "libmesh.a": 228
  },
  "bodies_by_readme_column": {
   "in-domain caller": 159,
@@ -70,6 +73,7 @@
  },
  "classes": {
   "approved (review 94)": "one of this lane's proof sites, approved by infeasible-review-94 (REVIEW-94.md) and now in tools/infeasible_sites.json; the note names the proof class",
+  "approved (review 97)": "a mesh-cases addendum site (PROOF-mesh-cases.md), approved by infeasible-review-97 (REVIEW-97.md) and now in tools/infeasible_sites.json; the note names the proof class",
   "guarded-args (review 78)": "entry NULL test of an argument every call site passes non-NULL under guardnn with [P-abort-PMP] (reviews 70/78); PROOF-guarded-args.md, for independent review",
   "constant-args (review 84 class F)": "the tested register holds an argument every call site passes as a constant that fixes the outcome; PROOF-constant-args.md, for independent review",
   "log-slot class B (review 02 rule)": "NULL test of the OS adapter's _log_write slot loaded from g_osi_funcs_p; the approved class-B argument; PROOF-log-slot-B.md, for independent review",
@@ -83,16 +87,14 @@
  "counts": {
   "analysis debt": 1102,
   "approved (review 94)": 33,
-  "constant-args (path lemma, mesh-cases addendum)": 1,
-  "domain-excluded (ruling)": 7,
-  "guarded-args (mesh-cases addendum)": 8
+  "approved (review 97)": 9,
+  "domain-excluded (ruling)": 7
  },
  "bodies_with_class": {
   "analysis debt": 157,
   "approved (review 94)": 18,
-  "constant-args (path lemma, mesh-cases addendum)": 1,
-  "domain-excluded (ruling)": 3,
-  "guarded-args (mesh-cases addendum)": 7
+  "approved (review 97)": 7,
+  "domain-excluded (ruling)": 3
  },
  "total": 1151,
  "label_family_counts": {
@@ -1103,7 +1105,7 @@
    "classes": [
     "analysis debt",
     "approved (review 94)",
-    "guarded-args (mesh-cases addendum)"
+    "approved (review 97)"
    ],
    "sites": {
     "0x42": {
@@ -1194,8 +1196,8 @@
      "outcomes_reached": [
       "0x158"
      ],
-     "class": "guarded-args (mesh-cases addendum)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
+     "class": "approved (review 97)",
+     "note": "guarded-args (mesh-cases addendum): every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
      "beyond_domain_outcomes": [
       "0x124"
      ],
@@ -1532,7 +1534,7 @@
    "branch_coverage": "0/24",
    "classes": [
     "analysis debt",
-    "guarded-args (mesh-cases addendum)"
+    "approved (review 97)"
    ],
    "sites": {
     "0x6a": {
@@ -1540,8 +1542,8 @@
      "outcomes_reached": [
       "0xc0"
      ],
-     "class": "guarded-args (mesh-cases addendum)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
+     "class": "approved (review 97)",
+     "note": "guarded-args (mesh-cases addendum): every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
      "beyond_domain_outcomes": [
       "0x6c"
      ],
@@ -1766,7 +1768,7 @@
    "branch_coverage": "0/44",
    "classes": [
     "analysis debt",
-    "guarded-args (mesh-cases addendum)"
+    "approved (review 97)"
    ],
    "sites": {
     "0x8e": {
@@ -1774,8 +1776,8 @@
      "outcomes_reached": [
       "0xe4"
      ],
-     "class": "guarded-args (mesh-cases addendum)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
+     "class": "approved (review 97)",
+     "note": "guarded-args (mesh-cases addendum): every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
      "beyond_domain_outcomes": [
       "0x90"
      ],
@@ -4881,7 +4883,7 @@
    "branch_coverage": "0/17",
    "classes": [
     "analysis debt",
-    "guarded-args (mesh-cases addendum)"
+    "approved (review 97)"
    ],
    "sites": {
     "0x68": {
@@ -4889,8 +4891,8 @@
      "outcomes_reached": [
       "0xbe"
      ],
-     "class": "guarded-args (mesh-cases addendum)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
+     "class": "approved (review 97)",
+     "note": "guarded-args (mesh-cases addendum): every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
      "beyond_domain_outcomes": [
       "0x6a"
      ],
@@ -5769,7 +5771,7 @@
    "branch_coverage": "0/24",
    "classes": [
     "analysis debt",
-    "guarded-args (mesh-cases addendum)"
+    "approved (review 97)"
    ],
    "sites": {
     "0x90": {
@@ -5777,8 +5779,8 @@
      "outcomes_reached": [
       "0x98"
      ],
-     "class": "guarded-args (mesh-cases addendum)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
+     "class": "approved (review 97)",
+     "note": "guarded-args (mesh-cases addendum): every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
      "beyond_domain_outcomes": [
       "0x92"
      ],
@@ -6045,8 +6047,7 @@
    "branch_coverage": "0/44",
    "classes": [
     "analysis debt",
-    "constant-args (path lemma, mesh-cases addendum)",
-    "guarded-args (mesh-cases addendum)"
+    "approved (review 97)"
    ],
    "sites": {
     "0x90": {
@@ -6054,8 +6055,8 @@
      "outcomes_reached": [
       "0xe6"
      ],
-     "class": "guarded-args (mesh-cases addendum)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
+     "class": "approved (review 97)",
+     "note": "guarded-args (mesh-cases addendum): every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
      "beyond_domain_outcomes": [
       "0x92"
      ],
@@ -6068,8 +6069,8 @@
      "outcomes_reached": [
       "0xf4"
      ],
-     "class": "constant-args (path lemma, mesh-cases addendum)",
-     "note": "every call site passes a constant (callconst.out); under each one pathconst.py reaches only the arm an in-domain hand case reaches (pathconst.out, hand-cases.json)",
+     "class": "approved (review 97)",
+     "note": "constant-args (path lemma, mesh-cases addendum): every call site passes a constant (callconst.out); under each one pathconst.py reaches only the arm an in-domain hand case reaches (pathconst.out, hand-cases.json)",
      "beyond_domain_outcomes": [
       "0x6e"
      ],
@@ -9701,7 +9702,7 @@
    "branch_coverage": "0/28",
    "classes": [
     "analysis debt",
-    "guarded-args (mesh-cases addendum)"
+    "approved (review 97)"
    ],
    "sites": {
     "0x2e": {
@@ -9723,8 +9724,8 @@
      "outcomes_reached": [
       "0xd4"
      ],
-     "class": "guarded-args (mesh-cases addendum)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
+     "class": "approved (review 97)",
+     "note": "guarded-args (mesh-cases addendum): every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
      "beyond_domain_outcomes": [
       "0x8a"
      ],
@@ -9805,8 +9806,8 @@
      "outcomes_reached": [
       "0x268"
      ],
-     "class": "guarded-args (mesh-cases addendum)",
-     "note": "every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
+     "class": "approved (review 97)",
+     "note": "guarded-args (mesh-cases addendum): every call site passes the tested argument non-NULL (guard-rows.txt); the missing arm is the NULL arm; the non-NULL arm is reached by an in-domain hand case (oracle/rv32/mesh_ret_cases, hand-cases.json)",
      "beyond_domain_outcomes": [
       "0x2f4"
      ],

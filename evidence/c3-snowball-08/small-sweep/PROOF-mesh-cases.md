@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 -->
 # PROOF-mesh-cases (libmesh): the excluded arm of nine sites whose other arm now has an in-domain witness
 
-Author: mesh-cases (claude/mesh-cases), 2026-12-22. **For independent review.** Not in
+Author: mesh-cases (claude/mesh-cases), 2026-12-22. **Approved by review 97** ([REVIEW-97.md](REVIEW-97.md)); in
 `tools/infeasible_sites.json`.
 
 The small-sweep census listed nine case-debt sites where the missing arm is excluded (a NULL argument no
@@ -39,11 +39,13 @@ or in the C3 ROM linker scripts (the same checks as the main proof).
 | `mesh_process_mgmt_routing_table` | mesh_main.o | 0x264 | s3 (a1) | 0x2f4 | 0x268 (case 0) | `esp_mesh_process_options` +0x1ca | yes |
 
 "Needs [P-abort-PMP]": the plain `callers.py` (strength-ht, unmodified) gives NOT-NN for that call site
-and argument, and `guardnn_pmp.py --callers` gives NN, so the verdict rests on the rule: the argument is
-a copy of a register that is dereferenced at a small non-negative offset on every path after its last
-definition (the reviewer should check the offset bound, below 2048, at each of the four call sites:
-`esp_mesh_process_ucast` +0x94c a0, `mesh_rx_task_main` +0x286 a0 and +0x1c0 a0,
-`esp_mesh_process_options` +0x1ca a0 and a1). The rule's obligations are those of the main proof:
+and argument, and `guardnn_pmp.py --callers` gives NN, so the verdict rests on the rule. For four of the five verdicts
+the argument is a copy of a register that is dereferenced at a small non-negative offset on every path
+after its last definition (`esp_mesh_process_ucast` +0x94c a0, offset 18; `mesh_rx_task_main` +0x286 a0
+and +0x1c0 a0, offset 0; `esp_mesh_process_options` +0x1ca a0, offset 0). The fifth,
+`esp_mesh_process_options` +0x1ca a1, is not a copy: it is s0 + 3, where s0 (the same pointer as a0) is
+NN by [P-abort-PMP] (a byte load at offset 0 on every path) and the +3 follows from the
+guarded-value-plus-constant rule (review 16). Review 97 checked each offset (all below 2048, non-sp base). The rule's obligations are those of the main proof:
 ordinary loads in libmesh flash functions on the application CPU, in the mesh tasks (after
 `system_early_init`); no graded case needs a fault outcome. `esp_mesh_best_effort_tx`'s a1 is a stack
 slot address at both call sites.

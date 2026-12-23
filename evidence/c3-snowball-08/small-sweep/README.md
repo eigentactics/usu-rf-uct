@@ -125,8 +125,11 @@ unlabelled cases that reach it in each tree):
   `mesh_update_route_table` 0xa2 and 0x1ea (`closed_by_hand_cases` in census.json).
 - **Witnessed, 9 sites (7 bodies):** the in-domain arm now has a witness and the other arm stays
   excluded: eight NULL tests of arguments every caller passes non-NULL and `esp_mesh_send_xon` 0xf0
-  (caller constants). They are claimed in [PROOF-mesh-cases.md](PROOF-mesh-cases.md), for review
-  (classes "guarded-args (mesh-cases addendum)" and "constant-args (path lemma, mesh-cases addendum)").
+  (caller constants). They are claimed in [PROOF-mesh-cases.md](PROOF-mesh-cases.md), which review 97
+  ([REVIEW-97.md](REVIEW-97.md)) approved for all 9 sites; they are in `tools/infeasible_sites.json`
+  (census class "approved (review 97)"). The review's two text fixes are applied (the a1 = base + 3
+  wording in the proof, and the domain sentence of `mesh_process_mgmt_routing_table` case 0, whose
+  bytes are unchanged). No body is promoted: each keeps analysis debt, and the pool hold stays.
 - **Other sites:** the cases also make 11 other sites two-way in domain with the pools (for example
   `mesh_update_route_table` 0x11c and 0x238, `mesh_set_self_organized` 0xac and 0x104); none is lost.
   With the pools all 13 bodies grade accepted, and their regraded branch coverage is
@@ -140,8 +143,17 @@ unlabelled cases that reach it in each tree):
 Clock ruling (coordinator, 2026-12-22): `_mesh_check_window_close_expire` 0x70 and 0x7c are two-way
 with the pools only through their 0x166 arm, which needs `_esp_timer_get_time` to read earlier than the
 stored open time (an earlier reading of the same clock). `_esp_timer_get_time` is monotonic, so those
-pool cases are out of domain and the arms do not count; the body stays under the pool hold
-(census.json `pool_notes`).
+pool cases are out of domain and the arms do not count (census.json `pool_notes`). After review 97 its
+only other one-way site, 0x2, is approved (review 94) and 0xc2 is two-way, so `tools/ledger_sync.py`
+would have raised it to strong on the pooled regrade; it got the pool-ruling `strength_hold` instead,
+like the 29 (it fails without the pools).
+
+The same ruling applies to `oracle/rv32/mesh_ret_cases/esp_mesh_ie_monitor.json` (a scripted case from
+tools/mesh_ret_search.py, found by review 97). Its clock reads 2^32 + 4096 µs and then 4096 µs, so it runs
+backwards after the first read, and nothing it reaches after the second read counts. Its credited arm
+0xbc->0xc2 is decided on the first read and stands. Check: in the regrade with the pools the case records
+no branch outcome after 0xbc->0xc2. Without the case the body fails (0xbc one-way); with it the body is
+3/6, as in the ledger. So no counted arm rests on the backwards read (census.json `clock_notes`).
 
 ## The census: 1,175 one-way sites in 165 bodies (as submitted), 1,172 after review 94, 1,151 after the hand cases
 
@@ -152,8 +164,8 @@ regenerates it and fails on any table site that is not an unapproved one-way sit
 that is not two-way in domain, on a held name, and on any receipt whose branch coverage differs from the
 ledger's (for the 13 hand-case bodies: falls below it). After mesh-cases, census.json is built from
 the eca53889 receipts with the 13 hand-case bodies' receipts from the 49a53809 regrade (the other 152
-bodies' rows are identical to the review-94 census); case debt 19 -> 0 (10 closed, 9 in the two
-mesh-cases addendum classes), analysis debt 1,113 -> 1,102.
+bodies' rows are identical to the review-94 census); case debt 19 -> 0 (10 closed, 9 approved by
+review 97), analysis debt 1,113 -> 1,102.
 
 | Class | Sites | Bodies | What it means here |
 |---|---:|---:|---|
@@ -165,9 +177,10 @@ mesh-cases addendum classes), analysis debt 1,113 -> 1,102.
 | domain-excluded (ruling) | 7 | 3 | `mesh_select_parent_limit_layer2_cap`, `mesh_select_parent_try_layer`, `esp_mesh_process_ps_awake`: terminal no-c3-caller |
 | analysis debt | 1,113 | 157 | below (1,102 after the hand cases) |
 
-After the hand cases two classes are added: guarded-args (mesh-cases addendum), 8 sites in 7 bodies, and
-constant-args (path lemma, mesh-cases addendum), 1 site; both in [PROOF-mesh-cases.md](PROOF-mesh-cases.md),
-for review (the path-lemma row re-checked with the review-94-fixed pathconst.py: unchanged).
+After the hand cases: guarded-args (mesh-cases addendum), 8 sites in 7 bodies, and constant-args (path
+lemma, mesh-cases addendum), 1 site, both in [PROOF-mesh-cases.md](PROOF-mesh-cases.md). The path-lemma row
+was re-checked with the review-94-fixed pathconst.py and is unchanged. Review 97 approved all 9, and
+census.json lists them as "approved (review 97)".
 
 The table is the classification as submitted (36 proof sites). In the regenerated census.json the 33
 approved sites still in partial bodies have class "approved (review 94)" with the proof class in the
@@ -238,7 +251,7 @@ By regress class letter:
 |---|---|
 | [census.json](census.json), [build_census.py](build_census.py) | the census and its generator |
 | [PROOF-guarded-args.md](PROOF-guarded-args.md), [PROOF-constant-args.md](PROOF-constant-args.md), [PROOF-log-slot-B.md](PROOF-log-slot-B.md) | 36 sites for independent review |
-| [PROOF-mesh-cases.md](PROOF-mesh-cases.md) | 9 sites whose other arm the hand cases witness, for independent review |
+| [PROOF-mesh-cases.md](PROOF-mesh-cases.md), [REVIEW-97.md](REVIEW-97.md) | 9 sites whose other arm the hand cases witness; approved by review 97 (paraphrased verdict) |
 | [hand-cases.json](hand-cases.json) | per credited arm of every hand case: the unlabelled cases reaching it with and without the searched pools |
 | [run.sh](run.sh) | regenerates the screen outputs below |
 | [argtests.py](argtests.py), [argtests.out](argtests.out) | site shapes (register origins) |

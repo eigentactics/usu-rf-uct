@@ -54849,7 +54849,8 @@
       "candidate_class": "linked-reach-unshown",
       "candidate_reason": "an image linked this C, but no committed board observation (coverage, trace probe or override run) shows a caller reaching it",
       "candidate_evidence": "evidence/ledger-reach-01/classification.json",
-      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C"
+      "demoted": "2026-12-05 ledger-reach-01: whole -> candidate (class b): no reach receipt; whole needs a board run showing a real caller reaching this C",
+      "strength_hold": "counted arms depend on unpublished, unscreened mesh_cases search pools (2026-12-19 pool ruling; mesh-cases two-tree check 2026-12-22: the body fails without the searched pools, and its 0x70/0x7c arms come only from pool cases with a non-monotonic clock, out of domain by the 2026-12-22 clock ruling); restore after pool pinning + domain screen (its 0x2 is approved, review 94; 0xc2 two-way through an in-domain hand case)"
     },
     "_mesh_check_window_open_expire": {
       "archive": "libmesh.a",
