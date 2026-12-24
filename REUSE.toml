@@ -34,6 +34,13 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Bethany Long <bethanylong.x90@gmail.com>"
 SPDX-License-Identifier = "LicenseRef-Palladium-Rule-1.0"
 
+# archive-out/pair.sh writes these text outputs verbatim; kept byte-identical with the run.
+[[annotations]]
+path = ["evidence/*/pair/summary.txt", "evidence/*/pair/image-hashes.txt"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Bethany Long <bethanylong.x90@gmail.com>"
+SPDX-License-Identifier = "LicenseRef-Palladium-Rule-1.0"
+
 # Cargo regenerates its lock file without preserving package comments.
 [[annotations]]
 path = ["targets/esp32c3/rust/Cargo.lock"]
