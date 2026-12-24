@@ -72,9 +72,18 @@
    "built_from": "ff915764"
   },
   "libbttestmode.a": {
-   "status": "not-pursued",
-   "since": "2026-12-01",
-   "note": "C complete, no workload (owner: not pursued); fixtures/archive-out-01"
+   "status": "out",
+   "since": "2026-12-23",
+   "images": [
+    "cert",
+    "wifi",
+    "ble",
+    "coex-station"
+   ],
+   "evidence": "evidence/c3-cert-02",
+   "method": "identity",
+   "built_from": "57f3e425",
+   "note": "2026-12-23: was not-pursued (owner: deprioritized, not ruled out). no retail data linked; identical pairs with the archive linked in the cert-test image (C3_CERT_LOCAL, CONFIG_ESP_PHY_ENABLE_CERT_TEST=y) and the default wifi, ble and coex-station images; no board run"
   },
   "libphy.a": {
    "status": "out",
@@ -90,9 +99,18 @@
    "built_from": "7870225e"
   },
   "librftest.a": {
-   "status": "not-pursued",
-   "since": "2026-12-01",
-   "note": "C complete, no workload (owner: not pursued); fixtures/archive-out-01"
+   "status": "out",
+   "since": "2026-12-23",
+   "images": [
+    "cert",
+    "wifi",
+    "ble",
+    "coex-station"
+   ],
+   "evidence": "evidence/c3-cert-02",
+   "method": "identity",
+   "built_from": "57f3e425",
+   "note": "2026-12-23: was not-pursued (owner: deprioritized, not ruled out). librftest's 3 data members in C (data_verify whole 24, fail 0, unlinked 28); identical pairs with the archive linked in the cert-test image (C3_CERT_LOCAL, CONFIG_ESP_PHY_ENABLE_CERT_TEST=y) and the default wifi, ble and coex-station images; no board run"
   },
   "libcore.a": {
    "status": "out",

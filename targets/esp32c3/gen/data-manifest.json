@@ -3940,6 +3940,186 @@
     }
    ],
    "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/librftest_mac_common.c",
+   "archive": "components/esp_phy/lib/esp32c3/librftest.a",
+   "member": "mac_common.o",
+   "objects": [
+    {
+     "symbol": "txbuffer"
+    },
+    {
+     "symbol": "RX_ampdu_buff0_buf"
+    },
+    {
+     "symbol": "test_sta_mac"
+    },
+    {
+     "symbol": "test_pocket_type"
+    },
+    {
+     "symbol": "RX_bufflk_start"
+    },
+    {
+     "symbol": "RX_bufflk"
+    },
+    {
+     "symbol": "RX_aplkbk_start"
+    },
+    {
+     "symbol": "RX_aplkbk"
+    },
+    {
+     "symbol": "RX_aplenbk_start"
+    },
+    {
+     "symbol": "RX_aplenbk"
+    },
+    {
+     "symbol": "RX_ampdu_buff0_start"
+    },
+    {
+     "symbol": "RX_ampdu_entrysd0_start"
+    },
+    {
+     "symbol": "RX_ampdu_entrysd0_buf"
+    },
+    {
+     "symbol": "RX_ampdu_entry0_start"
+    },
+    {
+     "symbol": "RX_ampdu_entry0_buf"
+    },
+    {
+     "symbol": "PSDU3_OFFSET"
+    },
+    {
+     "symbol": "PSDU2_OFFSET"
+    },
+    {
+     "symbol": "PSDU1_OFFSET"
+    },
+    {
+     "symbol": "PSDU0_OFFSET"
+    },
+    {
+     "symbol": "TXBUF_START"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/librftest_phy_test.c",
+   "archive": "components/esp_phy/lib/esp32c3/librftest.a",
+   "member": "phy_test.o",
+   "objects": [
+    {
+     "symbol": "intr_time_lo"
+    },
+    {
+     "symbol": "dig_reg_default"
+    },
+    {
+     "symbol": "dig_reg_cal"
+    }
+   ],
+   "aliases": []
+  },
+  {
+   "out": "targets/esp32c3/gen/data/librftest_wifi.c",
+   "archive": "components/esp_phy/lib/esp32c3/librftest.a",
+   "member": "wifi.o",
+   "objects": [
+    {
+     "symbol": "rx_2440_opt_time"
+    },
+    {
+     "symbol": "rx_2440_print_en"
+    },
+    {
+     "symbol": "rx_2440_opt_en"
+    },
+    {
+     "symbol": "wifi_pwctrl_atten_bkup"
+    },
+    {
+     "symbol": "wifi_cal_power_bkup"
+    },
+    {
+     "symbol": "target_power_init_bkup"
+    },
+    {
+     "symbol": "track_temp_code"
+    },
+    {
+     "symbol": "mac_filter_en"
+    },
+    {
+     "symbol": "adc_dump_delay"
+    },
+    {
+     "symbol": "lr_enable"
+    },
+    {
+     "symbol": "tx_force_pwr_en"
+    },
+    {
+     "symbol": "tx_pa_bb_gain"
+    },
+    {
+     "symbol": "bt_correct_power_bk"
+    },
+    {
+     "symbol": "wifi_correct_power_bk"
+    },
+    {
+     "symbol": "btpwr_track_en_bk"
+    },
+    {
+     "symbol": "txpwr_correct_en_bk"
+    },
+    {
+     "symbol": "txpwr_track_en_bk"
+    },
+    {
+     "symbol": "temp_init_flag"
+    },
+    {
+     "symbol": "txtone_enable"
+    },
+    {
+     "symbol": "short_gi_enable"
+    },
+    {
+     "symbol": "adaptive_test_en"
+    },
+    {
+     "symbol": "tx_reg_opt"
+    },
+    {
+     "symbol": "fcc_mode_flag"
+    },
+    {
+     "symbol": "fcc_mode_sel"
+    },
+    {
+     "symbol": "tx_contin_fcc_en"
+    },
+    {
+     "symbol": "tx_cbw40m_en"
+    },
+    {
+     "symbol": "init_param_default"
+    },
+    {
+     "symbol": "tx_pocket_num"
+    },
+    {
+     "symbol": "short_log_en"
+    }
+   ],
+   "aliases": []
   }
  ]
 }
