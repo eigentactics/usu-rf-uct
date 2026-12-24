@@ -7,6 +7,7 @@ SPDX-License-Identifier: LicenseRef-Palladium-Rule-1.0
 On 2026-12-23 a single rev 0.4 C3 returned repeatable complex measurements of its own
 **internal calibration tone**. Stopping and restarting the tone between measurements preserved
 phase closely on this board. The [external echo question](../ideas/astra.md) remains open.
+See the [independent receiver follow-up](reference/README.md) for the failed power check.
 The probe deliberately selects loopback. It has no external reference, no calibrated reflector
 and no way to measure radiated power.
 
