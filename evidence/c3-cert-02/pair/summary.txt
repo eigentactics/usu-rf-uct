@@ -1,0 +1,22 @@
+== cert
+archive-out librftest.a: OUT
+archive-out libbttestmode.a: OUT
+IDENTICAL: 14 allocated sections, 6134 symbols compared; 0 allowed esp_app_desc time/date byte(s) differ
+  bin: identical apart from 0 derived byte(s) (app desc time/date/elf sha, checksum, digest)
+== wifi
+archive-out librftest.a: OUT
+archive-out libbttestmode.a: OUT
+IDENTICAL: 15 allocated sections, 14898 symbols compared; 3 allowed esp_app_desc time/date byte(s) differ
+  bin: identical apart from 68 derived byte(s) (app desc time/date/elf sha, checksum, digest)
+== ble
+archive-out librftest.a: OUT
+archive-out libbttestmode.a: OUT
+IDENTICAL: 15 allocated sections, 10143 symbols compared; 0 allowed esp_app_desc time/date byte(s) differ
+  bin: identical apart from 0 derived byte(s) (app desc time/date/elf sha, checksum, digest)
+FAIL ble-flash base build
+== coex-station
+archive-out librftest.a: OUT
+archive-out libbttestmode.a: OUT
+IDENTICAL: 14 allocated sections, 20041 symbols compared; 4 allowed esp_app_desc time/date byte(s) differ
+  bin: identical apart from 69 derived byte(s) (app desc time/date/elf sha, checksum, digest)
+FAILED: ble-flash base build
